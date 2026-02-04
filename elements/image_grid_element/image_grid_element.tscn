@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://bnkdsim8pp085"]
+
+[ext_resource type="Script" uid="uid://b3winxasnjrd6" path="res://elements/image_grid_element/image_grid_element.gd" id="1_t1bdr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1m6qw"]
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_t1bdr"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_voi0a"]
+gradient = SubResource("Gradient_t1bdr")
+
+[node name="ImageGridElement" type="PanelContainer"]
+custom_minimum_size = Vector2(150, 150)
+theme_override_styles/panel = SubResource("StyleBoxFlat_1m6qw")
+script = ExtResource("1_t1bdr")
+
+[node name="Image" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+texture = SubResource("GradientTexture2D_voi0a")
+expand_mode = 5
+stretch_mode = 5
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

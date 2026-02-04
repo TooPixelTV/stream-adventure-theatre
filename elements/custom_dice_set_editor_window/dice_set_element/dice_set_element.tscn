@@ -1,0 +1,56 @@
+[gd_scene load_steps=9 format=3 uid="uid://ci8xh8jcia116"]
+
+[ext_resource type="Texture2D" uid="uid://bpcs2tntdwn4k" path="res://addons/dice_roller/dice/d4_dice/d4_dice.svg" id="1_2aiub"]
+[ext_resource type="Script" uid="uid://c5tdsi8rme3hp" path="res://elements/custom_dice_set_editor_window/dice_set_element/dice_set_element.gd" id="1_xyv5t"]
+[ext_resource type="Texture2D" uid="uid://bbettxwvmopka" path="res://addons/dice_roller/dice/d6_dice/d6_dice.svg" id="2_xyv5t"]
+[ext_resource type="Texture2D" uid="uid://y2n2ix03hpm5" path="res://addons/dice_roller/dice/d8_dice/d8_dice.png" id="3_08h2w"]
+[ext_resource type="Texture2D" uid="uid://b4ctpiwwf6dad" path="res://addons/dice_roller/dice/d10_dice/d10_dice.svg" id="4_a77fb"]
+[ext_resource type="Texture2D" uid="uid://ciwgbbx2oeisc" path="res://addons/dice_roller/dice/d10x10_dice/d10x10_dice.svg" id="5_undvs"]
+[ext_resource type="Texture2D" uid="uid://c8hukebao2kg1" path="res://addons/dice_roller/dice/d12_dice/d12-icon.svg" id="6_8w1g6"]
+[ext_resource type="Texture2D" uid="uid://blof1khvru5hk" path="res://addons/dice_roller/dice/d20_dice/d20_dice.svg" id="7_8vav1"]
+
+[node name="DiceSetElement" type="HBoxContainer"]
+script = ExtResource("1_xyv5t")
+
+[node name="DiceSelect" type="OptionButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 7
+popup/item_0/text = "D4"
+popup/item_0/icon = ExtResource("1_2aiub")
+popup/item_0/id = 0
+popup/item_1/text = "D6"
+popup/item_1/icon = ExtResource("2_xyv5t")
+popup/item_1/id = 1
+popup/item_2/text = "D8"
+popup/item_2/icon = ExtResource("3_08h2w")
+popup/item_2/id = 2
+popup/item_3/text = "D10"
+popup/item_3/icon = ExtResource("4_a77fb")
+popup/item_3/id = 3
+popup/item_4/text = "D10x10"
+popup/item_4/icon = ExtResource("5_undvs")
+popup/item_4/id = 4
+popup/item_5/text = "D12"
+popup/item_5/icon = ExtResource("6_8w1g6")
+popup/item_5/id = 5
+popup/item_6/text = "D20"
+popup/item_6/icon = ExtResource("7_8vav1")
+popup/item_6/id = 6
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+color = Color(1, 1, 1, 1)
+
+[node name="DeleteButton" type="Button" parent="."]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "❌"
+
+[connection signal="item_selected" from="DiceSelect" to="." method="_on_dice_select_item_selected"]
+[connection signal="color_changed" from="ColorPickerButton" to="." method="_on_color_picker_button_color_changed"]
+[connection signal="pressed" from="DeleteButton" to="." method="_on_delete_button_pressed"]

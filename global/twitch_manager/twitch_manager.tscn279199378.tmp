@@ -1,0 +1,57 @@
+[gd_scene load_steps=12 format=3 uid="uid://bny4dtbyvgg0b"]
+
+[ext_resource type="Script" uid="uid://n6oy2lnwqjox" path="res://global/twitch_manager/twitch_manager.gd" id="1_g16jp"]
+[ext_resource type="Script" uid="uid://i8st3lv0lidh" path="res://addons/twitcher/twitch_service.gd" id="2_ga0eo"]
+[ext_resource type="Resource" uid="uid://skq8tnjiqpoo" path="res://twitch_oauth_setting.tres" id="3_nblfw"]
+[ext_resource type="Resource" uid="uid://capw4bj3qdx7l" path="res://twitch_scopes.tres" id="4_jhgrv"]
+[ext_resource type="Resource" uid="uid://civqxkmtwgik3" path="res://oauth_token.tres" id="5_rly42"]
+[ext_resource type="Script" uid="uid://cw30cwveway65" path="res://addons/twitcher/generated/twitch_api.gd" id="6_bs0hn"]
+[ext_resource type="Script" uid="uid://iv0mgv0lu8b0" path="res://addons/twitcher/auth/twitch_auth.gd" id="7_dm2sk"]
+[ext_resource type="Script" uid="uid://bf0wi70haua35" path="res://addons/twitcher/lib/oOuch/oauth.gd" id="8_pni3t"]
+[ext_resource type="Script" uid="uid://blnbogtrshw4r" path="res://addons/twitcher/auth/twitch_token_handler.gd" id="9_fesqo"]
+[ext_resource type="Script" uid="uid://blmhj3j00yk45" path="res://addons/twitcher/eventsub/twitch_eventsub.gd" id="10_vl7nb"]
+[ext_resource type="Script" uid="uid://dcq1bvfrqimqq" path="res://addons/twitcher/chat/twitch_chat.gd" id="11_n12t0"]
+
+[node name="TwitchManager" type="Node"]
+script = ExtResource("1_g16jp")
+
+[node name="TwitchService" type="Node" parent="."]
+script = ExtResource("2_ga0eo")
+oauth_setting = ExtResource("3_nblfw")
+scopes = ExtResource("4_jhgrv")
+token = ExtResource("5_rly42")
+metadata/_custom_type_script = "uid://i8st3lv0lidh"
+
+[node name="TwitchAPI" type="Node" parent="TwitchService"]
+script = ExtResource("6_bs0hn")
+token = ExtResource("5_rly42")
+oauth_setting = ExtResource("3_nblfw")
+metadata/_custom_type_script = "uid://cw30cwveway65"
+
+[node name="TwitchAuth" type="Node" parent="TwitchService"]
+script = ExtResource("7_dm2sk")
+oauth_setting = ExtResource("3_nblfw")
+token = ExtResource("5_rly42")
+scopes = ExtResource("4_jhgrv")
+metadata/_custom_type_script = "uid://iv0mgv0lu8b0"
+
+[node name="OAuth" type="Node" parent="TwitchService/TwitchAuth" node_paths=PackedStringArray("token_handler")]
+script = ExtResource("8_pni3t")
+oauth_setting = ExtResource("3_nblfw")
+scopes = ExtResource("4_jhgrv")
+token_handler = NodePath("../TokenHandler")
+
+[node name="TokenHandler" type="Node" parent="TwitchService/TwitchAuth"]
+script = ExtResource("9_fesqo")
+oauth_setting = ExtResource("3_nblfw")
+token = ExtResource("5_rly42")
+
+[node name="TwitchEventsub" type="Node" parent="TwitchService" node_paths=PackedStringArray("api")]
+script = ExtResource("10_vl7nb")
+api = NodePath("../TwitchAPI")
+metadata/_custom_type_script = "uid://blmhj3j00yk45"
+
+[node name="TwitchChat" type="Node" parent="TwitchService"]
+script = ExtResource("11_n12t0")
+subscribe_on_ready = false
+metadata/_custom_type_script = "uid://dcq1bvfrqimqq"

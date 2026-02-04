@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dmltqtg0koggb"
+
+[deps]
+
+files=["res://data/localization/Translations/LDVELHStream_Translations_translation.en.translation", "res://data/localization/Translations/LDVELHStream_Translations_translation.fr.translation"]
+
+source_file="res://data/localization/Translations/LDVELHStream_Translations_translation.csv"
+dest_files=["res://data/localization/Translations/LDVELHStream_Translations_translation.en.translation", "res://data/localization/Translations/LDVELHStream_Translations_translation.fr.translation"]
+
+[params]
+
+compress=true
+delimiter=0

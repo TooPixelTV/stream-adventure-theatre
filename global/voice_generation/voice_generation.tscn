@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqtdvj3s4don2"]
+
+[ext_resource type="Script" uid="uid://bv6i0jhluptwq" path="res://global/voice_generation/voice_generation.gd" id="1_wo8fn"]
+
+[sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_wo8fn"]
+
+[node name="VoiceGeneration" type="Node"]
+script = ExtResource("1_wo8fn")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamMicrophone_wo8fn")
+autoplay = true
+bus = &"Mic"

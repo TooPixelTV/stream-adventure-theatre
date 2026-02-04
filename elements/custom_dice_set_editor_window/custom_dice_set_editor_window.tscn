@@ -1,0 +1,50 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8wluynyco6m4"]
+
+[ext_resource type="Script" uid="uid://b3xgye3pdilqf" path="res://elements/custom_dice_set_editor_window/custom_dice_set_editor_window.gd" id="1_63x57"]
+[ext_resource type="PackedScene" uid="uid://ci8xh8jcia116" path="res://elements/custom_dice_set_editor_window/dice_set_element/dice_set_element.tscn" id="2_um1ac"]
+
+[node name="CustomDiceSetEditorWindow" type="Window"]
+oversampling_override = 1.0
+title = "Dice set editor"
+initial_position = 4
+size = Vector2i(400, 300)
+script = ExtResource("1_63x57")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="AddDieButton" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Add die"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DiceList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DiceSetElement" parent="MarginContainer/VBoxContainer/ScrollContainer/DiceList" instance=ExtResource("2_um1ac")]
+layout_mode = 2
+
+[node name="SaveButton" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Save"
+
+[connection signal="close_requested" from="." to="." method="_save_dice_set"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/AddDieButton" to="." method="_on_add_die_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/SaveButton" to="." method="_save_dice_set"]

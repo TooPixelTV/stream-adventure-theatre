@@ -1,0 +1,560 @@
+[gd_scene load_steps=47 format=3 uid="uid://bdfwy3af76lfk"]
+
+[ext_resource type="Script" uid="uid://c83gamb81e3mf" path="res://scenes/main_scene/main_scene.gd" id="1_pu3yx"]
+[ext_resource type="Texture2D" uid="uid://dtinj8w8b2bev" path="res://assets/images/stone_wall.jpg" id="2_6ycpv"]
+[ext_resource type="Script" uid="uid://dsiemp3pev01o" path="res://addons/dice_roller/dice_roller_control/dice_roller_control.gd" id="2_gubc5"]
+[ext_resource type="PackedScene" uid="uid://bf8w25kc66b0j" path="res://elements/game_over_animation/game_over_animation.tscn" id="2_ugojt"]
+[ext_resource type="Script" uid="uid://cohd4ovwrydr0" path="res://addons/dice_roller/dice_def.gd" id="3_rt2n2"]
+[ext_resource type="Script" uid="uid://xsgh2gwr4gub" path="res://addons/dice_roller/dice_shape.gd" id="4_c16ls"]
+[ext_resource type="PackedScene" uid="uid://dgfxxbx0e228b" path="res://elements/hud_display_element/hud_display_element.tscn" id="5_2cqfw"]
+[ext_resource type="Theme" uid="uid://def8t1tyfxar" path="res://assets/main_theme.tres" id="5_6loks"]
+[ext_resource type="PackedScene" uid="uid://d16xuwft7foag" path="res://elements/current_twitch_poll/current_twitch_poll.tscn" id="6_kbdpr"]
+[ext_resource type="PackedScene" uid="uid://bul4tg3kkfr7k" path="res://elements/shortcut_helper/shortcut_helper.tscn" id="9_s5p1y"]
+[ext_resource type="Script" uid="uid://cnw2d3rusgg8m" path="res://resources/shortcut_bean.gd" id="10_3t4qf"]
+[ext_resource type="PackedScene" uid="uid://qi1l383steht" path="res://elements/battle_stances.tscn" id="11_3t4qf"]
+[ext_resource type="AudioStream" uid="uid://bpmehl4dwmplm" path="res://assets/sounds/Dice Roll Velvet 004.wav" id="13_f6yoc"]
+
+[sub_resource type="Resource" id="Resource_tuowb"]
+script = ExtResource("4_c16ls")
+
+[sub_resource type="Resource" id="Resource_o5ruh"]
+script = ExtResource("3_rt2n2")
+name = "Dice 1"
+color = Color(0, 0.92156863, 0.84313726, 1)
+shape = SubResource("Resource_tuowb")
+metadata/_custom_type_script = "uid://cohd4ovwrydr0"
+
+[sub_resource type="Resource" id="Resource_b5o60"]
+script = ExtResource("4_c16ls")
+
+[sub_resource type="Resource" id="Resource_4wdjm"]
+script = ExtResource("3_rt2n2")
+color = Color(0.98039216, 0, 0, 1)
+shape = SubResource("Resource_b5o60")
+metadata/_custom_type_script = "uid://cohd4ovwrydr0"
+
+[sub_resource type="Animation" id="Animation_2cqfw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-300, 324)]
+}
+
+[sub_resource type="Animation" id="Animation_34m6u"]
+resource_name = "display"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-300, 324), Vector2(50, 324), Vector2(0, 324)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kbdpr"]
+_data = {
+&"RESET": SubResource("Animation_2cqfw"),
+&"display": SubResource("Animation_34m6u")
+}
+
+[sub_resource type="Animation" id="Animation_6loks"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1502, 324)]
+}
+
+[sub_resource type="Animation" id="Animation_kbdpr"]
+resource_name = "display"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1502, 324), Vector2(1132, 324), Vector2(1152, 324)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6ycpv"]
+_data = {
+&"RESET": SubResource("Animation_6loks"),
+&"display": SubResource("Animation_kbdpr")
+}
+
+[sub_resource type="Resource" id="Resource_xtklx"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Fullscreen"
+shortcut = "F"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_ugojt"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Load background"
+shortcut = "F1"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_s5p1y"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Load token"
+shortcut = "F2"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_3t4qf"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Dice set config"
+shortcut = "F3"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_f6yoc"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "HUD Config"
+shortcut = "F4"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_nim2u"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Token HUD Config"
+shortcut = "F5"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_sro07"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Chance Config"
+shortcut = "F12"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_3naof"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "New poll"
+shortcut = "F9"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_17klg"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Display/hide poll"
+shortcut = "F10"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_7633w"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Dice roll history"
+shortcut = "²"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_datfd"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Display/hide token hud"
+shortcut = "Right click on token"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_qgjuk"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Delete token"
+shortcut = "Left click + Del on token"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_1jbir"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Token size"
+shortcut = "Scroll on token"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_b7qf2"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Rotate token"
+shortcut = "Alt + Scroll on token"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_lt3s2"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Dice roll (preset)"
+shortcut = "1 / 2 / 3 / 4 / 5"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_nceve"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Hide dice"
+shortcut = "Back"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_i0gdb"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Notes"
+shortcut = "Page Up"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_4dwww"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Background AI generation"
+shortcut = "Begin (push-to-talk)"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_wuij3"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Battle stances"
+shortcut = "<"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Resource" id="Resource_scan6"]
+script = ExtResource("10_3t4qf")
+shortcut_name = "Game over"
+shortcut = "End"
+metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
+
+[sub_resource type="Animation" id="Animation_ugojt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DiceResultLabel:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.001, 0.001)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DiceResultLabel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_3t4qf"]
+resource_name = "display"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DiceResultLabel:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20000002, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.001, 0.001), Vector2(1.1, 1.1), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DiceResultLabel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f6yoc"]
+_data = {
+&"RESET": SubResource("Animation_ugojt"),
+&"display": SubResource("Animation_3t4qf")
+}
+
+[node name="MainScene" type="CanvasLayer"]
+script = ExtResource("1_pu3yx")
+
+[node name="GameOverAnimation" parent="." instance=ExtResource("2_ugojt")]
+layer = 2
+
+[node name="BackWall" type="TextureRect" parent="."]
+modulate = Color(0.29954746, 0.29954746, 0.29954743, 1)
+offset_right = 3840.0
+offset_bottom = 2160.0
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_6ycpv")
+stretch_mode = 1
+
+[node name="BackgroundImagePivot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundImage" type="TextureRect" parent="BackgroundImagePivot"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DiceRollerControl" type="SubViewportContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+script = ExtResource("2_gubc5")
+dice_set = Array[ExtResource("3_rt2n2")]([SubResource("Resource_o5ruh"), SubResource("Resource_4wdjm")])
+roller_color = Color(0, 0.39215687, 0, 0)
+roller_size = Vector3(28.8, 30, 16.2)
+interactive = false
+metadata/_custom_type_script = "uid://dsiemp3pev01o"
+
+[node name="TokenContainer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+
+[node name="RollHistory" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_right = -300.0
+grow_vertical = 2
+theme = ExtResource("5_6loks")
+
+[node name="Panel" type="Panel" parent="RollHistory"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_top = -324.0
+offset_right = 200.0
+offset_bottom = 324.0
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="RollHistory/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RollHistory/Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RollHistory/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Roll History"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="RollHistory/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="RollHistoryScrollContainer" type="ScrollContainer" parent="RollHistory/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RollHistoryList" type="VBoxContainer" parent="RollHistory/Panel/MarginContainer/VBoxContainer/RollHistoryScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RollHistoryAnimation" type="AnimationPlayer" parent="RollHistory"]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_kbdpr")
+}
+autoplay = "RESET"
+
+[node name="HudDisplay" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+theme = ExtResource("5_6loks")
+
+[node name="PanelContainer" type="PanelContainer" parent="HudDisplay"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -44.5
+offset_top = 5.0
+offset_right = 44.5
+offset_bottom = 45.0
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HudDisplay/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HudContainer" type="HBoxContainer" parent="HudDisplay/PanelContainer/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="HudDisplayElement" parent="HudDisplay/PanelContainer/MarginContainer/HudContainer" instance=ExtResource("5_2cqfw")]
+layout_mode = 2
+
+[node name="PlayerNotes" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 350.0
+offset_right = 350.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("5_6loks")
+
+[node name="Panel" type="Panel" parent="PlayerNotes"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -255.0
+offset_bottom = 295.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PlayerNotes/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerNotes/Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PlayerNotes/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Notes"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="PlayerNotes/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="NoteInput" type="TextEdit" parent="PlayerNotes/Panel/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+wrap_mode = 1
+
+[node name="PlayerNotesAnimation" type="AnimationPlayer" parent="PlayerNotes"]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_6ycpv")
+}
+autoplay = "RESET"
+
+[node name="CurrentTwitchPoll" parent="." instance=ExtResource("6_kbdpr")]
+unique_name_in_owner = true
+visible = false
+
+[node name="ShortcutHelper" parent="." instance=ExtResource("9_s5p1y")]
+shortcuts = Array[ExtResource("10_3t4qf")]([SubResource("Resource_xtklx"), SubResource("Resource_ugojt"), SubResource("Resource_s5p1y"), SubResource("Resource_3t4qf"), SubResource("Resource_f6yoc"), SubResource("Resource_nim2u"), SubResource("Resource_sro07"), SubResource("Resource_3naof"), SubResource("Resource_17klg"), SubResource("Resource_7633w"), SubResource("Resource_datfd"), SubResource("Resource_qgjuk"), SubResource("Resource_1jbir"), SubResource("Resource_b7qf2"), SubResource("Resource_lt3s2"), SubResource("Resource_nceve"), SubResource("Resource_i0gdb"), SubResource("Resource_4dwww"), SubResource("Resource_wuij3"), SubResource("Resource_scan6")])
+
+[node name="BattleStances" parent="." instance=ExtResource("11_3t4qf")]
+z_index = 2
+
+[node name="DiceResultLabel" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 2
+custom_minimum_size = Vector2(500, 500)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -250.0
+offset_right = 250.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.001, 0.001)
+pivot_offset = Vector2(250, 250)
+theme = ExtResource("5_6loks")
+theme_override_constants/outline_size = 60
+theme_override_font_sizes/font_size = 150
+text = "20"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DiceResultAnimation" type="AnimationPlayer" parent="DiceResultLabel"]
+unique_name_in_owner = true
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_f6yoc")
+}
+autoplay = "RESET"
+
+[node name="DiceRollSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("13_f6yoc")
+
+[connection signal="roll_finnished" from="DiceRollerControl" to="." method="_on_dice_roller_control_roll_finnished"]
+[connection signal="text_changed" from="PlayerNotes/Panel/MarginContainer/VBoxContainer/NoteInput" to="." method="_on_note_input_text_changed"]

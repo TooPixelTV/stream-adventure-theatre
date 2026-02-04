@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://8y062o0jfqpp"]
+
+[ext_resource type="Script" uid="uid://dxvlo72lfkjj4" path="res://elements/current_twitch_poll/poll_choice_display/poll_choice_display.gd" id="1_4ddro"]
+[ext_resource type="Theme" uid="uid://def8t1tyfxar" path="res://assets/main_theme.tres" id="1_t4553"]
+
+[node name="PollChoiceDisplay" type="HBoxContainer"]
+theme = ExtResource("1_t4553")
+alignment = 1
+script = ExtResource("1_4ddro")
+
+[node name="ChoiceTextLabel" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Choice 1"
+autowrap_mode = 3
+
+[node name="ChoiceProgressBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="ChoiceCountLabel" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "(10)"
+horizontal_alignment = 1

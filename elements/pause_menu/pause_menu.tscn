@@ -1,0 +1,170 @@
+[gd_scene load_steps=6 format=3 uid="uid://5rjkkfxb3el0"]
+
+[ext_resource type="Script" uid="uid://dxyusfo4jifwb" path="res://elements/pause_menu/pause_menu.gd" id="1_audnb"]
+[ext_resource type="Theme" uid="uid://def8t1tyfxar" path="res://assets/main_theme.tres" id="2_txfjh"]
+
+[sub_resource type="Animation" id="Animation_hurt8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MenuPivot:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(576, 948)]
+}
+
+[sub_resource type="Animation" id="Animation_mvxd1"]
+resource_name = "display"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MenuPivot:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(576, 948), Vector2(576, 274), Vector2(576, 324)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_atwow"]
+_data = {
+&"RESET": SubResource("Animation_hurt8"),
+&"display": SubResource("Animation_mvxd1")
+}
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 2
+script = ExtResource("1_audnb")
+
+[node name="MenuPivot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = 300.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Panel" type="Panel" parent="MenuPivot"]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -150.0
+offset_right = 250.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuPivot/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuPivot/Panel/MarginContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="MenuPivot/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_txfjh")
+theme_override_font_sizes/font_size = 40
+text = "Pause"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MenuPivot/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="MainMenu" type="VBoxContainer" parent="MenuPivot/Panel/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="MenuPivot/Panel/MarginContainer/VBoxContainer/MainMenu"]
+layout_mode = 2
+text = "Continue"
+
+[node name="SettingsButton" type="Button" parent="MenuPivot/Panel/MarginContainer/VBoxContainer/MainMenu"]
+layout_mode = 2
+text = "Settings"
+
+[node name="InputRemapButton" type="Button" parent="MenuPivot/Panel/MarginContainer/VBoxContainer/MainMenu"]
+layout_mode = 2
+text = "Input mapping"
+
+[node name="HSeparator2" type="HSeparator" parent="MenuPivot/Panel/MarginContainer/VBoxContainer/MainMenu"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="QuitButton" type="Button" parent="MenuPivot/Panel/MarginContainer/VBoxContainer/MainMenu"]
+layout_mode = 2
+text = "Quit"
+
+[node name="GameSettings" type="ScrollContainer" parent="MenuPivot/Panel/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuPivot/Panel/MarginContainer/VBoxContainer/GameSettings"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BackButton" type="Button" parent="MenuPivot/Panel/MarginContainer/VBoxContainer/GameSettings/VBoxContainer"]
+layout_mode = 2
+text = "Back"
+
+[node name="HSeparator3" type="HSeparator" parent="MenuPivot/Panel/MarginContainer/VBoxContainer/GameSettings/VBoxContainer"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="OpenAiApiKey" type="HBoxContainer" parent="MenuPivot/Panel/MarginContainer/VBoxContainer/GameSettings/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuPivot/Panel/MarginContainer/VBoxContainer/GameSettings/VBoxContainer/OpenAiApiKey"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "OpenAI API Key"
+
+[node name="OpenAiApiKeyInput" type="LineEdit" parent="MenuPivot/Panel/MarginContainer/VBoxContainer/GameSettings/VBoxContainer/OpenAiApiKey"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+secret = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_atwow")
+}
+autoplay = "RESET"
+
+[connection signal="pressed" from="MenuPivot/Panel/MarginContainer/VBoxContainer/MainMenu/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="MenuPivot/Panel/MarginContainer/VBoxContainer/MainMenu/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MenuPivot/Panel/MarginContainer/VBoxContainer/MainMenu/InputRemapButton" to="." method="_on_input_remap_button_pressed"]
+[connection signal="pressed" from="MenuPivot/Panel/MarginContainer/VBoxContainer/MainMenu/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="MenuPivot/Panel/MarginContainer/VBoxContainer/GameSettings/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="text_changed" from="MenuPivot/Panel/MarginContainer/VBoxContainer/GameSettings/VBoxContainer/OpenAiApiKey/OpenAiApiKeyInput" to="." method="_on_open_ai_api_key_input_text_changed"]

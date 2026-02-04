@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://bp8bpb6xqowq0"]
+
+[ext_resource type="Script" uid="uid://dcqd26xqvpas6" path="res://elements/input_remap_window/input_remap_window.gd" id="1_jxmi2"]
+[ext_resource type="PackedScene" uid="uid://cpreh3m6p2ybx" path="res://elements/remap_demo/scenes/menus/options_menu/input/input_options_menu.tscn" id="2_g1fm8"]
+
+[node name="InputRemapWindow" type="Window"]
+oversampling_override = 1.0
+title = "Input remap"
+initial_position = 2
+size = Vector2i(600, 520)
+script = ExtResource("1_jxmi2")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Controls" parent="MarginContainer" instance=ExtResource("2_g1fm8")]
+layout_mode = 2
+
+[connection signal="close_requested" from="." to="." method="_on_close_requested"]

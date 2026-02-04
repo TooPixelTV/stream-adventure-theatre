@@ -1,0 +1,13 @@
+key,en,fr
+BATTLE_STANCE,Battle stance,Position de combat
+BATTLE_STANCE_CHOICE_1,Offensive,Offensive
+BATTLE_STANCE_CHOICE_1_DESC,+1 attack die | +1 damage taken,+1 dés d'attaque | +1 dégât subi
+BATTLE_STANCE_CHOICE_2,Defensive,Défensive
+BATTLE_STANCE_CHOICE_2_DESC,-1 attack die | -1 damage taken,-1 dés d'attaque | -1 dégât subi
+BATTLE_STANCE_CHOICE_3,Balanced,Équilibré
+BATTLE_STANCE_CHOICE_3_DESC,No effect,Aucun effet
+CHANCE_HELP_TEXT,"Type !chance in the chat if you want to try to increase your damage or reduce the damage you take.
+Warning: this reduces your luck stat.","Tapez !chance dans le tchat si vous voulez tenter d'augmenter vos dégats ou réduire les dégâts subits.
+Attention cela réduit votre stat chance."
+CHANCE_REQUESTED,Chance Requested,Chance Demandée
+MADE_BY,Made by,Créé par

@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://cyxa2g3b5wsef"]
+
+[ext_resource type="Script" uid="uid://dwrldefvhclky" path="res://global/openai-manager/openai_manager.gd" id="1_b7ux7"]
+[ext_resource type="Script" uid="uid://dt05culxuis7a" path="res://addons/openai_api/Scripts/OpenAiApi.gd" id="2_blntv"]
+[ext_resource type="Script" uid="uid://bobyt1ar3b8nn" path="res://addons/openai_api/Scripts/Dalle.gd" id="3_d26al"]
+[ext_resource type="Script" uid="uid://hbcbehv68o3k" path="res://addons/openai_api/Scripts/Chat.gd" id="4_afgqn"]
+
+[node name="OpenaiManager" type="Node"]
+script = ExtResource("1_b7ux7")
+
+[node name="OpenAi" type="Node" parent="." node_paths=PackedStringArray("dalle", "chatgpt")]
+unique_name_in_owner = true
+script = ExtResource("2_blntv")
+dalle = NodePath("Dalle")
+chatgpt = NodePath("ChatGpt")
+metadata/_custom_type_script = "uid://dt05culxuis7a"
+
+[node name="ChatGpt" type="Node" parent="OpenAi"]
+script = ExtResource("4_afgqn")
+metadata/_custom_type_script = "uid://hbcbehv68o3k"
+
+[node name="Dalle" type="Node" parent="OpenAi"]
+script = ExtResource("3_d26al")
+metadata/_custom_type_script = "uid://bobyt1ar3b8nn"

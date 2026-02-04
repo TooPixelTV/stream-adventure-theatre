@@ -1,0 +1,50 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7ywmm2xfgxjc"]
+
+[ext_resource type="Script" uid="uid://decx15irwdool" path="res://elements/image_dropper/image_dropper.gd" id="1_aojdx"]
+
+[node name="ImageDropper" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_aojdx")
+
+[node name="ImageDropChoiceWindow" type="Window" parent="."]
+unique_name_in_owner = true
+oversampling_override = 1.0
+title = "Type d'image"
+initial_position = 2
+size = Vector2i(250, 100)
+visible = false
+
+[node name="MarginContainer" type="MarginContainer" parent="ImageDropChoiceWindow"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ImageDropChoiceWindow/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="BackgroundButton" type="Button" parent="ImageDropChoiceWindow/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Background
+"
+
+[node name="TokenButton" type="Button" parent="ImageDropChoiceWindow/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Token
+"
+
+[connection signal="close_requested" from="ImageDropChoiceWindow" to="." method="_on_image_drop_choice_window_close_requested"]
+[connection signal="pressed" from="ImageDropChoiceWindow/MarginContainer/VBoxContainer/BackgroundButton" to="." method="_on_background_button_pressed"]
+[connection signal="pressed" from="ImageDropChoiceWindow/MarginContainer/VBoxContainer/TokenButton" to="." method="_on_token_button_pressed"]

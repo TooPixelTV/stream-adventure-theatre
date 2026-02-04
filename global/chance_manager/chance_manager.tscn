@@ -1,0 +1,171 @@
+[gd_scene load_steps=7 format=3 uid="uid://cwlqeo213i3kr"]
+
+[ext_resource type="Script" uid="uid://dcg00dy4ohpw0" path="res://global/chance_manager/chance_manager.gd" id="1_usfb4"]
+[ext_resource type="Theme" uid="uid://def8t1tyfxar" path="res://assets/main_theme.tres" id="2_sxvjw"]
+[ext_resource type="AudioStream" uid="uid://hm0mvekhin0d" path="res://assets/sounds/Bell Short.wav" id="3_6t1jm"]
+
+[sub_resource type="Animation" id="Animation_6t1jm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ChanceRequestLabel:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.001, 0.001)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ChanceRequestLabel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_sxvjw"]
+resource_name = "display"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ChanceRequestLabel:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.001, 0.001), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ChanceRequestLabel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6t1jm"]
+_data = {
+&"RESET": SubResource("Animation_6t1jm"),
+&"display": SubResource("Animation_sxvjw")
+}
+
+[node name="ChanceManager" type="Node"]
+script = ExtResource("1_usfb4")
+
+[node name="ChanceConfigWindow" type="Window" parent="."]
+unique_name_in_owner = true
+oversampling_override = 1.0
+title = "Chance config"
+initial_position = 2
+size = Vector2i(500, 150)
+visible = false
+
+[node name="MarginContainer" type="MarginContainer" parent="ChanceConfigWindow"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ChanceConfigWindow/MarginContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="MessageCommand" type="HBoxContainer" parent="ChanceConfigWindow/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ChanceConfigWindow/MarginContainer/VBoxContainer/MessageCommand"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Commande"
+
+[node name="MessageCommandInput" type="LineEdit" parent="ChanceConfigWindow/MarginContainer/VBoxContainer/MessageCommand"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="MessageCount" type="HBoxContainer" parent="ChanceConfigWindow/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ChanceConfigWindow/MarginContainer/VBoxContainer/MessageCount"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Nombre de message"
+
+[node name="MessageCountInput" type="LineEdit" parent="ChanceConfigWindow/MarginContainer/VBoxContainer/MessageCount"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="MessageLifetime" type="HBoxContainer" parent="ChanceConfigWindow/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ChanceConfigWindow/MarginContainer/VBoxContainer/MessageLifetime"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Durée de vie des requêtes"
+
+[node name="MessageLifetimeInput" type="LineEdit" parent="ChanceConfigWindow/MarginContainer/VBoxContainer/MessageLifetime"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="SaveButton" type="Button" parent="ChanceConfigWindow/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Sauvegarder"
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="ChanceRequestLabel" type="Label" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.001, 0.001)
+pivot_offset = Vector2(576, 324)
+theme = ExtResource("2_sxvjw")
+theme_override_constants/outline_size = 50
+theme_override_font_sizes/font_size = 80
+text = "CHANCE_REQUESTED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChanceRequestAnimation" type="AnimationPlayer" parent="UI"]
+unique_name_in_owner = true
+libraries = {
+&"": SubResource("AnimationLibrary_6t1jm")
+}
+
+[node name="ChanceSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_6t1jm")
+volume_db = -10.0
+
+[connection signal="close_requested" from="ChanceConfigWindow" to="." method="_on_chance_config_window_close_requested"]
+[connection signal="pressed" from="ChanceConfigWindow/MarginContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]

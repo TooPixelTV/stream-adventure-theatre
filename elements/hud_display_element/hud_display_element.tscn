@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://dgfxxbx0e228b"]
+
+[ext_resource type="Script" uid="uid://cep754ugikdv3" path="res://elements/hud_display_element/hud_display_element.gd" id="1_3iuej"]
+
+[node name="HudDisplayElement" type="HBoxContainer"]
+script = ExtResource("1_3iuej")
+
+[node name="Label" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TEST"
+
+[node name="Separator" type="Label" parent="."]
+layout_mode = 2
+text = ":"
+
+[node name="Value" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

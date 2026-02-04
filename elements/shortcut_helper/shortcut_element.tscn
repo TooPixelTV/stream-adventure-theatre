@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://cdk5ns2e78r45"]
+
+[ext_resource type="Script" uid="uid://dag41mk2j6y64" path="res://elements/shortcut_helper/shortcut_element.gd" id="1_mqr2k"]
+[ext_resource type="Theme" uid="uid://def8t1tyfxar" path="res://assets/main_theme.tres" id="1_p8jvm"]
+
+[node name="ShortcutElement" type="HBoxContainer"]
+theme = ExtResource("1_p8jvm")
+theme_override_constants/separation = 8
+script = ExtResource("1_mqr2k")
+
+[node name="ShortcutName" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 14
+text = "Name"
+
+[node name="ShortcutSeparator" type="Label" parent="."]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 14
+text = ":"
+
+[node name="ShortcutKey" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9782559, 0.5857532, 7.70092e-07, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 14
+text = "Echap"
