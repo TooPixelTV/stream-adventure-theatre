@@ -1,15 +1,19 @@
-[gd_scene load_steps=2 format=3 uid="uid://bojrg0pmbrcgr"]
+[gd_scene format=3 uid="uid://bojrg0pmbrcgr"]
 
 [ext_resource type="Script" uid="uid://b8kmlaje8i7ok" path="res://elements/image_loader_window/image_loader_window.gd" id="1_lekjr"]
+[ext_resource type="Texture2D" uid="uid://ca70rcrih8r7o" path="res://assets/icons/Software_Trashcan_Garbage_Bin_Rubbish_Delete_Erase_1.png" id="2_5sddt"]
+[ext_resource type="Texture2D" uid="uid://bff342nlasapl" path="res://assets/icons/Map_Markers_Price_Tag_Store.png" id="2_snrte"]
 
-[node name="ImageLoaderWindow" type="Window"]
+[node name="ImageLoaderWindow" type="Window" unique_id=232374903]
 oversampling_override = 1.0
 title = "Image loader"
 initial_position = 2
 size = Vector2i(500, 400)
+visible = false
+force_native = true
 script = ExtResource("1_lekjr")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1881089776]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -20,24 +24,72 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1364395338]
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1396878897]
+layout_mode = 2
+
+[node name="FilterInput" type="LineEdit" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1040032472]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Search..."
+
+[node name="OnlyNoTagsButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=266224138]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+toggle_mode = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/OnlyNoTagsButton" unique_id=2013530619]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/OnlyNoTagsButton/MarginContainer" unique_id=1997549123]
+modulate = Color(1, 0, 0, 1)
+texture_filter = 3
+layout_mode = 2
+texture = ExtResource("2_snrte")
+expand_mode = 3
+stretch_mode = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=960527928]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ImageGrid" type="GridContainer" parent="MarginContainer/VBoxContainer/ScrollContainer"]
+[node name="ImageGrid" type="GridContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1079274599]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
 columns = 3
 
-[node name="LoadButton" type="Button" parent="MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1361778233]
+layout_mode = 2
+
+[node name="LoadButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2002191192]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Load"
 
+[node name="DeleteButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=261286557]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+icon = ExtResource("2_5sddt")
+icon_alignment = 1
+
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
+[connection signal="text_changed" from="MarginContainer/VBoxContainer/HBoxContainer2/FilterInput" to="." method="_on_filter_input_text_changed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/HBoxContainer2/OnlyNoTagsButton" to="." method="_on_only_no_tags_button_toggled"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/DeleteButton" to="." method="_on_delete_button_pressed"]

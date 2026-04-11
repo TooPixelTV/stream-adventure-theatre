@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://b63e6p3csoku7"]
+[gd_scene format=3 uid="uid://b63e6p3csoku7"]
 
 [ext_resource type="PackedScene" uid="uid://dvtaimqc800xu" path="res://addons/dice_roller/dice/d12_dice/d12.glb" id="1_fgqp8"]
 [ext_resource type="Script" uid="uid://dis8oyig8bhyw" path="res://addons/dice_roller/dice/d12_dice/d12_dice.gd" id="2_gwc6i"]
@@ -16,18 +16,18 @@ material = ExtResource("4_mjyf6")
 height = 0.1
 radial_segments = 5
 
-[node name="d12" instance=ExtResource("1_fgqp8")]
+[node name="d12" unique_id=44990021 instance=ExtResource("1_fgqp8")]
 script = ExtResource("2_gwc6i")
 
 [node name="DiceMesh" parent="." index="0"]
 material_override = SubResource("StandardMaterial3D_mjyf6")
 
-[node name="Collider" type="CollisionShape3D" parent="." index="1"]
+[node name="Collider" type="CollisionShape3D" parent="." index="1" unique_id=2126398883]
 shape = SubResource("ConvexPolygonShape3D_mjyf6")
 
-[node name="FaceHighligth" type="Node3D" parent="." index="2"]
+[node name="FaceHighligth" type="Node3D" parent="." index="2" unique_id=912125015]
 
-[node name="Mesh" type="MeshInstance3D" parent="FaceHighligth" index="0"]
+[node name="Mesh" type="MeshInstance3D" parent="FaceHighligth" index="0" unique_id=1947163957]
 transform = Transform3D(2, 0, 0, 0, -8.74228e-08, -2, 0, 2, -8.74228e-08, 0, 0, -0.95)
 mesh = SubResource("CylinderMesh_gwc6i")
 skeleton = NodePath("../..")

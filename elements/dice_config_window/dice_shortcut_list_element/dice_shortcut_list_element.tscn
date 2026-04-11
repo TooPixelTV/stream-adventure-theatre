@@ -1,19 +1,19 @@
-[gd_scene load_steps=2 format=3 uid="uid://xv5m2ll5mer8"]
+[gd_scene format=3 uid="uid://xv5m2ll5mer8"]
 
 [ext_resource type="Script" uid="uid://bhxkfl5b5hxnx" path="res://elements/dice_config_window/dice_shortcut_list_element/dice_shortcut_list_element.gd" id="1_yrux3"]
 
-[node name="DiceShortcutListElement" type="HBoxContainer"]
+[node name="DiceShortcutListElement" type="HBoxContainer" unique_id=716065279]
 theme_override_constants/separation = 15
 script = ExtResource("1_yrux3")
 
-[node name="ShortcutLabel" type="Label" parent="."]
+[node name="ShortcutLabel" type="Label" parent="." unique_id=1164514480]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "1"
 horizontal_alignment = 1
 
-[node name="EditButton" type="Button" parent="."]
+[node name="EditButton" type="Button" parent="." unique_id=1432049424]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dgiityqb17h4a"]
+[gd_scene format=3 uid="uid://dgiityqb17h4a"]
 
 [ext_resource type="PackedScene" uid="uid://jlqcvb8owke4" path="res://addons/dice_roller/dice/d4_dice/d4.glb" id="1_0fvi0"]
 [ext_resource type="Texture2D" uid="uid://yqmtismq1p2u" path="res://addons/dice_roller/dice/d4_dice/d4-top.png" id="2_1icuy"]
@@ -14,19 +14,19 @@ albedo_texture = ExtResource("2_1icuy")
 [sub_resource type="PrismMesh" id="PrismMesh_ab1tp"]
 size = Vector3(3, 2.6, 0.3)
 
-[node name="D4Dice" instance=ExtResource("1_0fvi0")]
+[node name="D4Dice" unique_id=45150090 instance=ExtResource("1_0fvi0")]
 script = ExtResource("2_yq2ad")
 
 [node name="DiceMesh" parent="." index="0"]
 material_override = SubResource("StandardMaterial3D_7bvci")
 surface_material_override/0 = SubResource("StandardMaterial3D_kxnbn")
 
-[node name="Collider" type="CollisionShape3D" parent="." index="1"]
+[node name="Collider" type="CollisionShape3D" parent="." index="1" unique_id=1426910889]
 shape = ExtResource("3_5pswj")
 
-[node name="FaceHighligth" type="Node3D" parent="." index="2"]
+[node name="FaceHighligth" type="Node3D" parent="." index="2" unique_id=845264206]
 
-[node name="Mesh" type="MeshInstance3D" parent="FaceHighligth" index="0"]
+[node name="Mesh" type="MeshInstance3D" parent="FaceHighligth" index="0" unique_id=1833722961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.333)
 material_override = ExtResource("5_oqvjk")
 mesh = SubResource("PrismMesh_ab1tp")

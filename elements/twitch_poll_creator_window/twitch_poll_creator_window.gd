@@ -7,6 +7,9 @@ const DEFAULT_POLL_DURATION: int = 40
 @onready var choices: VBoxContainer = %Choices
 @onready var poll_duration_input: LineEdit = %PollDurationInput
 
+func _ready() -> void:
+	show()
+
 func _on_start_poll_button_pressed() -> void:
 	var poll_title: String = poll_title_input.text.strip_edges()
 	var choices_texts: Array[String] = _get_choices()

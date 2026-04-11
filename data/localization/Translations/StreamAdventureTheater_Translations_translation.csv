@@ -11,3 +11,18 @@ Warning: this reduces your luck stat.","Tapez !chance dans le tchat si vous voul
 Attention cela réduit votre stat chance."
 CHANCE_REQUESTED,Chance Requested,Chance Demandée
 MADE_BY,Made by,Créé par
+LOAD_BACKGROUND,Load background,Charger un fond
+LOAD_TOKEN,Load token,Charger un token
+HUD_CONFIG,Main HUD Config,Configuration du HUD principal
+TOKEN_HUD,Token HUD Config,Configuration du HUD des tokens
+DICE_CONFIG,Dice presets config,Configuration des presets de dés
+TWITCH_POLL,Twitch poll,Sondage Twitch
+TOGGLE_FIGHT_MODE,Toggle fight mode,Mode de combat
+TOGGLE_NOTES,Toggle notes,Afficher les notes
+TOGGLE_ROLL_HISTORY,Toggle roll history,Afficher l'historique des jets
+TOKEN_TALK,Enable token talk,Active le dialogue des tokens
+TOKEN_DELETE,Delete token,Supprimer un token
+GAME_OVER_BUTTON,Game Over,Game Over
+TOGGLE_TWITCH_POLL,Toggle Twitch poll display,Afficher/Masquer le sondage Twitch
+BACKGROUND_TALK_GENERATION,Generate a background with mic audio prompt (hold to record),Générer un arrière-plan avec l'audio du micro (maintenir enfoncé pour enregistrer)
+DICE_PRESET_BUTTON,Dice preset,Preset de dés

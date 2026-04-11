@@ -11,17 +11,19 @@ config_version=5
 [application]
 
 config/name="StreamAdventureTheater"
-run/main_scene="uid://bs5ab2nib6kll"
-config/features=PackedStringArray("4.5", "GL Compatibility")
+run/main_scene="uid://bdfwy3af76lfk"
+config/features=PackedStringArray("4.6", "GL Compatibility")
 boot_splash/show_image=false
 config/icon="uid://1tj0yjxv64p1"
 
 [audio]
 
+buses/default_bus_layout="uid://s4nmqih4wk2t"
 driver/enable_input=true
 
 [autoload]
 
+GlobalEvents="*uid://bj4ismofkrdcg"
 GlobalConfig="*res://global/global_config.gd"
 TwitchManager="*res://global/twitch_manager/twitch_manager.tscn"
 ChanceManager="*res://global/chance_manager/chance_manager.tscn"
@@ -33,6 +35,8 @@ uuid="*res://addons/uuid/uuid.gd"
 PauseMenu="*res://elements/pause_menu/pause_menu.tscn"
 DiceSetManager="*res://global/dice_set_manager.gd"
 AppConfig="*res://addons/maaacks_input_remapping/base/nodes/autoloads/app_config/app_config.tscn"
+MicAnalyser="*uid://dop0fj5ibh267"
+MetadataManager="*uid://pdg3uexxmghc"
 
 [display]
 
@@ -139,11 +143,6 @@ dice_shortcut_5={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":53,"key_label":0,"unicode":40,"location":0,"echo":false,"script":null)
 ]
 }
-display_shortcuts={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":true,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194328,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
-]
-}
 pause={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
@@ -157,6 +156,11 @@ toggle_battle_stances_panel={
 display_game_over={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194318,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+toggle_token_mic_dialog={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":59,"key_label":0,"unicode":109,"location":0,"echo":false,"script":null)
 ]
 }
 

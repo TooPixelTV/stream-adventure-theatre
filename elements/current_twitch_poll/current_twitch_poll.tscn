@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://d16xuwft7foag"]
+[gd_scene format=3 uid="uid://d16xuwft7foag"]
 
 [ext_resource type="PackedScene" uid="uid://8y062o0jfqpp" path="res://elements/current_twitch_poll/poll_choice_display/poll_choice_display.tscn" id="1_b8shs"]
 [ext_resource type="Theme" uid="uid://def8t1tyfxar" path="res://assets/main_theme.tres" id="1_k8dsf"]
 [ext_resource type="Script" uid="uid://bsds57e1hsy24" path="res://elements/current_twitch_poll/current_twitch_poll.gd" id="1_pd7mg"]
 
-[node name="CurrentTwitchPoll" type="PanelContainer"]
+[node name="CurrentTwitchPoll" type="PanelContainer" unique_id=1682173558]
 custom_minimum_size = Vector2(600, 200)
 anchors_preset = 8
 anchor_left = 0.5
@@ -20,17 +20,17 @@ grow_vertical = 2
 theme = ExtResource("1_k8dsf")
 script = ExtResource("1_pd7mg")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=723555549]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1138716177]
 layout_mode = 2
 
-[node name="PollTitle" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="PollTitle" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1076188947]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
@@ -40,14 +40,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=12414025]
 layout_mode = 2
 
-[node name="PollChoices" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+[node name="PollChoices" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1801648998]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 alignment = 1
 
-[node name="PollChoiceDisplay" parent="MarginContainer/VBoxContainer/PollChoices" instance=ExtResource("1_b8shs")]
+[node name="PollChoiceDisplay" parent="MarginContainer/VBoxContainer/PollChoices" unique_id=731850672 instance=ExtResource("1_b8shs")]
 layout_mode = 2

@@ -1,15 +1,17 @@
-[gd_scene load_steps=2 format=3 uid="uid://tt4c1pqweyxu"]
+[gd_scene format=3 uid="uid://tt4c1pqweyxu"]
 
 [ext_resource type="Script" uid="uid://nk5up70dmwi5" path="res://elements/hud_config_window/hud_config_window.gd" id="1_woeys"]
 
-[node name="HudConfigWindow" type="Window"]
+[node name="HudConfigWindow" type="Window" unique_id=1131876473]
 oversampling_override = 1.0
 title = "HUD Config"
 initial_position = 2
 size = Vector2i(300, 300)
+visible = false
+force_native = true
 script = ExtResource("1_woeys")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=644759214]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -20,21 +22,21 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1863931658]
 layout_mode = 2
 
-[node name="AddElementButton" type="Button" parent="MarginContainer/VBoxContainer"]
+[node name="AddElementButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=743615004]
 layout_mode = 2
 text = "Ajouter un élément"
 
-[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1495213410]
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=74990476]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ElementsList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer"]
+[node name="ElementsList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=412740078]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

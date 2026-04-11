@@ -20,6 +20,8 @@ var displayed: bool = false:
 
 # Game Settings
 @onready var open_ai_api_key_input: LineEdit = %OpenAiApiKeyInput
+@onready var audio_input_select: OptionButton = %AudioInputSelect
+@onready var external_toolbar_input: CheckButton = %ExternalToolbarInput
 
 func _ready() -> void:
 	_on_back_button_pressed()
@@ -30,6 +32,23 @@ func _update_display() -> void:
 		return
 	
 	open_ai_api_key_input.text = GlobalConfig.data.open_ai_api_key
+	external_toolbar_input.button_pressed = GlobalConfig.data.external_toolbar
+	
+	while audio_input_select.item_count > 0:
+		audio_input_select.remove_item(0)
+	
+	var devices = AudioServer.get_input_device_list()
+	
+	for device in devices:
+		audio_input_select.add_item(device)
+	
+	var current_device_index: int = devices.find(GlobalConfig.data.audio_input)
+	if current_device_index < 0:
+		var current_device = AudioServer.input_device
+		current_device_index = devices.find(current_device)
+		GlobalConfig.data.audio_input = current_device
+	
+	audio_input_select.select(current_device_index)
 	
 	GlobalConfig.save_config()
 
@@ -68,3 +87,14 @@ func _on_input_remap_button_pressed() -> void:
 	
 	var instance: InputRemapWindow = INPUT_REMAP_WINDOW.instantiate()
 	add_child(instance)
+
+func _on_audio_input_select_item_selected(index: int) -> void:
+	var selected_device = audio_input_select.get_item_text(index)
+	AudioServer.input_device = selected_device
+	print("Périphérique audio input changé vers :", selected_device)
+	GlobalConfig.data.audio_input = selected_device
+	GlobalConfig.save_config()
+
+func _on_external_toolbar_input_toggled(toggled_on: bool) -> void:
+	GlobalConfig.data.external_toolbar = toggled_on
+	GlobalConfig.save_config()

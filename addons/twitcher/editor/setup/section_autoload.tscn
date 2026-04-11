@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://dapavtqnns1e3"]
+[gd_scene format=3 uid="uid://dapavtqnns1e3"]
 
 [ext_resource type="Script" uid="uid://dtvfyi2jygibd" path="res://addons/twitcher/editor/setup/section_autoload.gd" id="1_jhiqg"]
 [ext_resource type="LabelSettings" uid="uid://cng881nsuud80" path="res://addons/twitcher/assets/twitcher_warning_label_settings.tres" id="2_xfy68"]
 
-[node name="SectionAutoload" type="VBoxContainer"]
+[node name="SectionAutoload" type="VBoxContainer" unique_id=623227444]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jhiqg")
 
-[node name="AutoloadDescription" type="RichTextLabel" parent="."]
+[node name="AutoloadDescription" type="RichTextLabel" parent="." unique_id=592547860]
 unique_name_in_owner = true
 layout_mode = 2
 bbcode_enabled = true
@@ -29,12 +29,12 @@ Example
 [code]TwitchAPI.instance.get_users(...)[/code]"
 fit_content = true
 
-[node name="AutoloadInstall" type="Button" parent="."]
+[node name="AutoloadInstall" type="Button" parent="." unique_id=1691989055]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Install Autoload"
 
-[node name="AutoloadInfo" type="Label" parent="."]
+[node name="AutoloadInfo" type="Label" parent="." unique_id=935057688]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://068ti25gfnhb"]
+[gd_scene format=4 uid="uid://068ti25gfnhb"]
 
 [ext_resource type="Script" uid="uid://cpme5ky4l6uf6" path="res://addons/dice_roller/dice/d20_dice/d20_dice.gd" id="2_a0nkb"]
 [ext_resource type="Texture2D" uid="uid://dk3kgxuualtbj" path="res://addons/dice_roller/dice/d20_dice/d20-texture.png" id="3_061ol"]
@@ -48,22 +48,21 @@ points = PackedVector3Array(-0.875665, -0.349035, -0.000163496, -0.870522, -0.37
 [sub_resource type="PrismMesh" id="PrismMesh_dghsr"]
 size = Vector3(2.3, 2.05, 0.3)
 
-[node name="d20" type="RigidBody3D"]
+[node name="d20" type="RigidBody3D" unique_id=1418367116]
 script = ExtResource("2_a0nkb")
 
-[node name="DiceMesh" type="MeshInstance3D" parent="."]
+[node name="DiceMesh" type="MeshInstance3D" parent="." unique_id=1482528429]
 transform = Transform3D(1.571, 0, 0, 0, 1.571, 0, 0, 0, 1.571, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_6blc4")
 mesh = SubResource("ArrayMesh_s34t8")
-skeleton = NodePath("")
 
-[node name="Collider" type="CollisionShape3D" parent="."]
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=1955117712]
 transform = Transform3D(1.571, 0, 0, 0, 1.571, 0, 0, 0, 1.571, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_olwb1")
 
-[node name="FaceHighligth" type="Node3D" parent="."]
+[node name="FaceHighligth" type="Node3D" parent="." unique_id=1538970069]
 
-[node name="Mesh" type="MeshInstance3D" parent="FaceHighligth"]
+[node name="Mesh" type="MeshInstance3D" parent="FaceHighligth" unique_id=228336087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -1)
 material_override = ExtResource("3_x5ctw")
 mesh = SubResource("PrismMesh_dghsr")

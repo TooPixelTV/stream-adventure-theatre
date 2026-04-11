@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3 uid="uid://bdfwy3af76lfk"]
+[gd_scene format=3 uid="uid://bdfwy3af76lfk"]
 
 [ext_resource type="Script" uid="uid://c83gamb81e3mf" path="res://scenes/main_scene/main_scene.gd" id="1_pu3yx"]
 [ext_resource type="Texture2D" uid="uid://dtinj8w8b2bev" path="res://assets/images/stone_wall.jpg" id="2_6ycpv"]
@@ -9,10 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://dgfxxbx0e228b" path="res://elements/hud_display_element/hud_display_element.tscn" id="5_2cqfw"]
 [ext_resource type="Theme" uid="uid://def8t1tyfxar" path="res://assets/main_theme.tres" id="5_6loks"]
 [ext_resource type="PackedScene" uid="uid://d16xuwft7foag" path="res://elements/current_twitch_poll/current_twitch_poll.tscn" id="6_kbdpr"]
-[ext_resource type="PackedScene" uid="uid://bul4tg3kkfr7k" path="res://elements/shortcut_helper/shortcut_helper.tscn" id="9_s5p1y"]
-[ext_resource type="Script" uid="uid://cnw2d3rusgg8m" path="res://resources/shortcut_bean.gd" id="10_3t4qf"]
 [ext_resource type="PackedScene" uid="uid://qi1l383steht" path="res://elements/battle_stances.tscn" id="11_3t4qf"]
 [ext_resource type="AudioStream" uid="uid://bpmehl4dwmplm" path="res://assets/sounds/Dice Roll Velvet 004.wav" id="13_f6yoc"]
+[ext_resource type="PackedScene" uid="uid://dc6i0i32jdf21" path="res://elements/toolbar/toolbar.tscn" id="14_nim2u"]
 
 [sub_resource type="Resource" id="Resource_tuowb"]
 script = ExtResource("4_c16ls")
@@ -107,126 +106,6 @@ _data = {
 &"display": SubResource("Animation_kbdpr")
 }
 
-[sub_resource type="Resource" id="Resource_xtklx"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Fullscreen"
-shortcut = "F"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_ugojt"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Load background"
-shortcut = "F1"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_s5p1y"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Load token"
-shortcut = "F2"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_3t4qf"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Dice set config"
-shortcut = "F3"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_f6yoc"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "HUD Config"
-shortcut = "F4"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_nim2u"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Token HUD Config"
-shortcut = "F5"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_sro07"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Chance Config"
-shortcut = "F12"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_3naof"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "New poll"
-shortcut = "F9"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_17klg"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Display/hide poll"
-shortcut = "F10"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_7633w"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Dice roll history"
-shortcut = "²"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_datfd"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Display/hide token hud"
-shortcut = "Right click on token"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_qgjuk"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Delete token"
-shortcut = "Left click + Del on token"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_1jbir"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Token size"
-shortcut = "Scroll on token"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_b7qf2"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Rotate token"
-shortcut = "Alt + Scroll on token"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_lt3s2"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Dice roll (preset)"
-shortcut = "1 / 2 / 3 / 4 / 5"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_nceve"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Hide dice"
-shortcut = "Back"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_i0gdb"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Notes"
-shortcut = "Page Up"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_4dwww"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Background AI generation"
-shortcut = "Begin (push-to-talk)"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_wuij3"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Battle stances"
-shortcut = "<"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
-[sub_resource type="Resource" id="Resource_scan6"]
-script = ExtResource("10_3t4qf")
-shortcut_name = "Game over"
-shortcut = "End"
-metadata/_custom_type_script = "uid://cnw2d3rusgg8m"
-
 [sub_resource type="Animation" id="Animation_ugojt"]
 length = 0.001
 tracks/0/type = "value"
@@ -288,13 +167,13 @@ _data = {
 &"display": SubResource("Animation_3t4qf")
 }
 
-[node name="MainScene" type="CanvasLayer"]
+[node name="MainScene" type="CanvasLayer" unique_id=1024720625]
 script = ExtResource("1_pu3yx")
 
-[node name="GameOverAnimation" parent="." instance=ExtResource("2_ugojt")]
+[node name="GameOverAnimation" parent="." unique_id=224114792 instance=ExtResource("2_ugojt")]
 layer = 2
 
-[node name="BackWall" type="TextureRect" parent="."]
+[node name="BackWall" type="TextureRect" parent="." unique_id=894620048]
 modulate = Color(0.29954746, 0.29954746, 0.29954743, 1)
 offset_right = 3840.0
 offset_bottom = 2160.0
@@ -302,7 +181,7 @@ scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_6ycpv")
 stretch_mode = 1
 
-[node name="BackgroundImagePivot" type="Control" parent="."]
+[node name="BackgroundImagePivot" type="Control" parent="." unique_id=1649491407]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -312,7 +191,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="BackgroundImage" type="TextureRect" parent="BackgroundImagePivot"]
+[node name="BackgroundImage" type="TextureRect" parent="BackgroundImagePivot" unique_id=1241054487]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -330,7 +209,7 @@ grow_vertical = 2
 expand_mode = 3
 stretch_mode = 5
 
-[node name="DiceRollerControl" type="SubViewportContainer" parent="."]
+[node name="DiceRollerControl" type="SubViewportContainer" parent="." unique_id=704646461]
 unique_name_in_owner = true
 visible = false
 z_index = 1
@@ -347,12 +226,12 @@ roller_size = Vector3(28.8, 30, 16.2)
 interactive = false
 metadata/_custom_type_script = "uid://dsiemp3pev01o"
 
-[node name="TokenContainer" type="Control" parent="."]
+[node name="TokenContainer" type="Control" parent="." unique_id=1474238138]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
 
-[node name="RollHistory" type="Control" parent="."]
+[node name="RollHistory" type="Control" parent="." unique_id=837669281]
 layout_mode = 3
 anchors_preset = 4
 anchor_top = 0.5
@@ -362,7 +241,7 @@ offset_right = -300.0
 grow_vertical = 2
 theme = ExtResource("5_6loks")
 
-[node name="Panel" type="Panel" parent="RollHistory"]
+[node name="Panel" type="Panel" parent="RollHistory" unique_id=1979846759]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -371,7 +250,7 @@ offset_right = 200.0
 offset_bottom = 324.0
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="RollHistory/Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="RollHistory/Panel" unique_id=494034398]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -383,36 +262,34 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="RollHistory/Panel/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="RollHistory/Panel/MarginContainer" unique_id=644189175]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="RollHistory/Panel/MarginContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="RollHistory/Panel/MarginContainer/VBoxContainer" unique_id=766785952]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Roll History"
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="RollHistory/Panel/MarginContainer/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="RollHistory/Panel/MarginContainer/VBoxContainer" unique_id=1595451250]
 layout_mode = 2
 
-[node name="RollHistoryScrollContainer" type="ScrollContainer" parent="RollHistory/Panel/MarginContainer/VBoxContainer"]
+[node name="RollHistoryScrollContainer" type="ScrollContainer" parent="RollHistory/Panel/MarginContainer/VBoxContainer" unique_id=1802232636]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="RollHistoryList" type="VBoxContainer" parent="RollHistory/Panel/MarginContainer/VBoxContainer/RollHistoryScrollContainer"]
+[node name="RollHistoryList" type="VBoxContainer" parent="RollHistory/Panel/MarginContainer/VBoxContainer/RollHistoryScrollContainer" unique_id=494189232]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="RollHistoryAnimation" type="AnimationPlayer" parent="RollHistory"]
+[node name="RollHistoryAnimation" type="AnimationPlayer" parent="RollHistory" unique_id=1056365022]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_kbdpr")
-}
-autoplay = "RESET"
+libraries/ = SubResource("AnimationLibrary_kbdpr")
+autoplay = &"RESET"
 
-[node name="HudDisplay" type="Control" parent="."]
+[node name="HudDisplay" type="Control" parent="." unique_id=629854582]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 5
@@ -421,7 +298,7 @@ anchor_right = 0.5
 grow_horizontal = 2
 theme = ExtResource("5_6loks")
 
-[node name="PanelContainer" type="PanelContainer" parent="HudDisplay"]
+[node name="PanelContainer" type="PanelContainer" parent="HudDisplay" unique_id=1220195760]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -432,22 +309,22 @@ offset_right = 44.5
 offset_bottom = 45.0
 grow_horizontal = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="HudDisplay/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="HudDisplay/PanelContainer" unique_id=1338384117]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="HudContainer" type="HBoxContainer" parent="HudDisplay/PanelContainer/MarginContainer"]
+[node name="HudContainer" type="HBoxContainer" parent="HudDisplay/PanelContainer/MarginContainer" unique_id=945291819]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="HudDisplayElement" parent="HudDisplay/PanelContainer/MarginContainer/HudContainer" instance=ExtResource("5_2cqfw")]
+[node name="HudDisplayElement" parent="HudDisplay/PanelContainer/MarginContainer/HudContainer" unique_id=39417368 instance=ExtResource("5_2cqfw")]
 layout_mode = 2
 
-[node name="PlayerNotes" type="Control" parent="."]
+[node name="PlayerNotes" type="Control" parent="." unique_id=1283151693]
 layout_mode = 3
 anchors_preset = 6
 anchor_left = 1.0
@@ -460,7 +337,7 @@ grow_horizontal = 0
 grow_vertical = 2
 theme = ExtResource("5_6loks")
 
-[node name="Panel" type="Panel" parent="PlayerNotes"]
+[node name="Panel" type="Panel" parent="PlayerNotes" unique_id=245201680]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -473,7 +350,7 @@ offset_bottom = 295.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="PlayerNotes/Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="PlayerNotes/Panel" unique_id=797741538]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -485,41 +362,37 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PlayerNotes/Panel/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerNotes/Panel/MarginContainer" unique_id=222796260]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PlayerNotes/Panel/MarginContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="PlayerNotes/Panel/MarginContainer/VBoxContainer" unique_id=1613438514]
 layout_mode = 2
 text = "Notes"
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="PlayerNotes/Panel/MarginContainer/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="PlayerNotes/Panel/MarginContainer/VBoxContainer" unique_id=31894188]
 layout_mode = 2
 
-[node name="NoteInput" type="TextEdit" parent="PlayerNotes/Panel/MarginContainer/VBoxContainer"]
+[node name="NoteInput" type="TextEdit" parent="PlayerNotes/Panel/MarginContainer/VBoxContainer" unique_id=558987614]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 wrap_mode = 1
 
-[node name="PlayerNotesAnimation" type="AnimationPlayer" parent="PlayerNotes"]
+[node name="PlayerNotesAnimation" type="AnimationPlayer" parent="PlayerNotes" unique_id=1206078443]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_6ycpv")
-}
-autoplay = "RESET"
+libraries/ = SubResource("AnimationLibrary_6ycpv")
+autoplay = &"RESET"
 
-[node name="CurrentTwitchPoll" parent="." instance=ExtResource("6_kbdpr")]
+[node name="CurrentTwitchPoll" parent="." unique_id=2009819500 instance=ExtResource("6_kbdpr")]
 unique_name_in_owner = true
 visible = false
 
-[node name="ShortcutHelper" parent="." instance=ExtResource("9_s5p1y")]
-shortcuts = Array[ExtResource("10_3t4qf")]([SubResource("Resource_xtklx"), SubResource("Resource_ugojt"), SubResource("Resource_s5p1y"), SubResource("Resource_3t4qf"), SubResource("Resource_f6yoc"), SubResource("Resource_nim2u"), SubResource("Resource_sro07"), SubResource("Resource_3naof"), SubResource("Resource_17klg"), SubResource("Resource_7633w"), SubResource("Resource_datfd"), SubResource("Resource_qgjuk"), SubResource("Resource_1jbir"), SubResource("Resource_b7qf2"), SubResource("Resource_lt3s2"), SubResource("Resource_nceve"), SubResource("Resource_i0gdb"), SubResource("Resource_4dwww"), SubResource("Resource_wuij3"), SubResource("Resource_scan6")])
-
-[node name="BattleStances" parent="." instance=ExtResource("11_3t4qf")]
+[node name="BattleStances" parent="." unique_id=814716237 instance=ExtResource("11_3t4qf")]
+unique_name_in_owner = true
 z_index = 2
 
-[node name="DiceResultLabel" type="Label" parent="."]
+[node name="DiceResultLabel" type="Label" parent="." unique_id=1210257778]
 unique_name_in_owner = true
 visible = false
 z_index = 2
@@ -544,17 +417,52 @@ text = "20"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DiceResultAnimation" type="AnimationPlayer" parent="DiceResultLabel"]
+[node name="DiceResultAnimation" type="AnimationPlayer" parent="DiceResultLabel" unique_id=114569200]
 unique_name_in_owner = true
 root_node = NodePath("../..")
-libraries = {
-&"": SubResource("AnimationLibrary_f6yoc")
-}
-autoplay = "RESET"
+libraries/ = SubResource("AnimationLibrary_f6yoc")
+autoplay = &"RESET"
 
-[node name="DiceRollSound" type="AudioStreamPlayer" parent="."]
+[node name="DiceRollSound" type="AudioStreamPlayer" parent="." unique_id=50023717]
 unique_name_in_owner = true
 stream = ExtResource("13_f6yoc")
 
+[node name="Toolbar" parent="." unique_id=405648978 instance=ExtResource("14_nim2u")]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -305.0
+offset_top = -112.0
+offset_right = 305.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ExternalToolbar" type="Window" parent="." unique_id=1247950719]
+unique_name_in_owner = true
+oversampling_override = 1.0
+title = "Toolbar"
+position = Vector2i(655, 880)
+size = Vector2i(660, 110)
+visible = false
+unresizable = true
+exclude_from_capture = true
+maximize_disabled = true
+force_native = true
+keep_title_visible = true
+
+[node name="Toolbar" parent="ExternalToolbar" unique_id=337901887 instance=ExtResource("14_nim2u")]
+
 [connection signal="roll_finnished" from="DiceRollerControl" to="." method="_on_dice_roller_control_roll_finnished"]
 [connection signal="text_changed" from="PlayerNotes/Panel/MarginContainer/VBoxContainer/NoteInput" to="." method="_on_note_input_text_changed"]
+[connection signal="combat_mode_toggled" from="Toolbar" to="." method="_on_toolbar_combat_mode_toggled"]
+[connection signal="dice_preset_pressed" from="Toolbar" to="." method="dice_preset_pressed"]
+[connection signal="history_toggled" from="Toolbar" to="." method="toggle_roll_history"]
+[connection signal="notes_toggled" from="Toolbar" to="." method="toggle_notes"]
+[connection signal="combat_mode_toggled" from="ExternalToolbar/Toolbar" to="." method="_on_toolbar_combat_mode_toggled"]
+[connection signal="dice_preset_pressed" from="ExternalToolbar/Toolbar" to="." method="dice_preset_pressed"]
+[connection signal="history_toggled" from="ExternalToolbar/Toolbar" to="." method="toggle_roll_history"]
+[connection signal="notes_toggled" from="ExternalToolbar/Toolbar" to="." method="toggle_notes"]

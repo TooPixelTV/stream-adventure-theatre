@@ -25,9 +25,9 @@ func _ready():
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("record_mic_background"):
-		_start_record()
+		start_record()
 	elif event.is_action_released("record_mic_background"):
-		var transcript: String = await _stop_record_and_transcribe()
+		var transcript: String = await stop_record_and_transcribe()
 		print("Voice transcription : " + transcript)
 		var illustration_style_prompt: String = ". Image dans le style des illustrations de donjon et dragons."
 		if transcript:
@@ -46,11 +46,11 @@ func _ensure_folder(folder: String):
 		if err != OK:
 			push_error("Impossible de créer le dossier \"%s\"" % [folder])
 
-func _start_record() -> void:
+func start_record() -> void:
 	if not effect.is_recording_active():
 		effect.set_recording_active(true)
 
-func _stop_record_and_transcribe():
+func stop_record_and_transcribe():
 	if effect.is_recording_active():
 		recording = effect.get_recording()
 		effect.set_recording_active(false)
@@ -61,7 +61,7 @@ func _stop_record_and_transcribe():
 		await get_tree().create_timer(0.1).timeout
 		
 		var result = await OpenaiManager.create_transcription(file_path)
-		if result and result.text:
+		if result and not result.has("error") and result.text:
 			return result.text
 		
 	return null
@@ -149,6 +149,7 @@ func load_textures_from_user_folder(type: ImageGenerationType) -> Array[Texture2
 				var err := image.load(full_path)
 				if err == OK:
 					var texture := ImageTexture.create_from_image(image)
+					texture.resource_name = file_name
 					textures.append(texture)
 				else:
 					push_warning("Impossible de charger l'image : " + full_path)
@@ -157,3 +158,13 @@ func load_textures_from_user_folder(type: ImageGenerationType) -> Array[Texture2
 
 	dir.list_dir_end()
 	return textures
+
+func delete_image(type: ImageGenerationType, file_name: String) -> void:
+	var file_path: String = BACKGROUND_GENERATION_FOLDER
+	if type == ImageGenerationType.TOKEN:
+		file_path = TOKEN_GENERATION_FOLDER
+	
+	file_path += "/" + file_name
+	if FileAccess.file_exists(file_path):
+		DirAccess.remove_absolute(file_path)
+	

@@ -1,20 +1,20 @@
-[gd_scene load_steps=2 format=3 uid="uid://dgfxxbx0e228b"]
+[gd_scene format=3 uid="uid://dgfxxbx0e228b"]
 
 [ext_resource type="Script" uid="uid://cep754ugikdv3" path="res://elements/hud_display_element/hud_display_element.gd" id="1_3iuej"]
 
-[node name="HudDisplayElement" type="HBoxContainer"]
+[node name="HudDisplayElement" type="HBoxContainer" unique_id=1244740360]
 script = ExtResource("1_3iuej")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1850697659]
 unique_name_in_owner = true
 layout_mode = 2
 text = "TEST"
 
-[node name="Separator" type="Label" parent="."]
+[node name="Separator" type="Label" parent="." unique_id=236736862]
 layout_mode = 2
 text = ":"
 
-[node name="Value" type="Label" parent="."]
+[node name="Value" type="Label" parent="." unique_id=1942490966]
 unique_name_in_owner = true
 layout_mode = 2
 text = "0"

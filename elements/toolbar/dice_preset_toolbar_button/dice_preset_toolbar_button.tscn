@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://c1hw2upi82b8e"]
+
+[ext_resource type="Script" uid="uid://bhtwggjy5lvr5" path="res://elements/toolbar/dice_preset_toolbar_button/dice_preset_toolbar_button.gd" id="1_n6bni"]
+[ext_resource type="Texture2D" uid="uid://c7np7iw4i0cnr" path="res://assets/icons/Boardgames_Dice_Cube_D6_Six_Clean.png" id="1_xx3kx"]
+
+[node name="DicePresetToolbarButton" type="Button" unique_id=2075201788]
+custom_minimum_size = Vector2(30, 30)
+script = ExtResource("1_n6bni")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=745925208]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Icon" type="TextureRect" parent="MarginContainer" unique_id=292000410]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("1_xx3kx")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="MarginContainer" unique_id=602259567]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PresetNumber" type="Label" parent="MarginContainer/Control" unique_id=777804732]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -13.0
+offset_top = -2.0
+offset_right = 13.0
+offset_bottom = 15.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 12
+text = "1"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

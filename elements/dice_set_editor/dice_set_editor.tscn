@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://ckylb177r5dm5"]
+[gd_scene format=3 uid="uid://ckylb177r5dm5"]
 
 [ext_resource type="Script" uid="uid://cj70etrfut3ml" path="res://elements/dice_set_editor/dice_set_editor.gd" id="1_5123s"]
 [ext_resource type="PackedScene" uid="uid://bsu4a4i0b54qv" path="res://elements/dice_set_editor/preset_loader.tscn" id="2_d8jwp"]
 [ext_resource type="Script" uid="uid://darv2rf2yrpi" path="res://examples/dice_roller/window_responsiver.gd" id="3_h5tkg"]
 
-[node name="DiceSetEditor" type="ConfirmationDialog"]
+[node name="DiceSetEditor" type="ConfirmationDialog" unique_id=499534349]
 oversampling_override = 1.0
 title = "Gestion des dés"
 position = Vector2i(176, 74)
@@ -13,7 +13,7 @@ visible = true
 ok_button_text = "Ok"
 script = ExtResource("1_5123s")
 
-[node name="Tree" type="Tree" parent="."]
+[node name="Tree" type="Tree" parent="." unique_id=1402912248]
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 792.0
@@ -24,15 +24,15 @@ column_titles_visible = true
 hide_folding = true
 hide_root = true
 
-[node name="SidesPopup" type="PopupMenu" parent="."]
+[node name="SidesPopup" type="PopupMenu" parent="." unique_id=1772696443]
 oversampling_override = 1.0
 prefer_native_menu = true
 
-[node name="ColorPopup" type="PopupPanel" parent="."]
+[node name="ColorPopup" type="PopupPanel" parent="." unique_id=2014561960]
 oversampling_override = 1.0
 size = Vector2i(306, 615)
 
-[node name="ColorPicker" type="ColorPicker" parent="ColorPopup"]
+[node name="ColorPicker" type="ColorPicker" parent="ColorPopup" unique_id=1580748087]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -45,15 +45,15 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="PresetsPopup" type="PopupMenu" parent="."]
+[node name="PresetsPopup" type="PopupMenu" parent="." unique_id=1285355630]
 oversampling_override = 1.0
 initial_position = 2
 
-[node name="PresetNameDialog" type="PopupPanel" parent="."]
+[node name="PresetNameDialog" type="PopupPanel" parent="." unique_id=836482976]
 oversampling_override = 1.0
 size = Vector2i(168, 100)
 
-[node name="MarginContainer" type="MarginContainer" parent="PresetNameDialog"]
+[node name="MarginContainer" type="MarginContainer" parent="PresetNameDialog" unique_id=1908816744]
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 164.0
@@ -63,23 +63,23 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PresetNameDialog/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PresetNameDialog/MarginContainer" unique_id=950423150]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PresetNameDialog/MarginContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="PresetNameDialog/MarginContainer/VBoxContainer" unique_id=920252550]
 layout_mode = 2
 text = "Nom du preset"
 
-[node name="DicesetPreview" type="HBoxContainer" parent="PresetNameDialog/MarginContainer/VBoxContainer"]
+[node name="DicesetPreview" type="HBoxContainer" parent="PresetNameDialog/MarginContainer/VBoxContainer" unique_id=517190175]
 layout_mode = 2
 alignment = 1
 
-[node name="PresetNameEdit" type="LineEdit" parent="PresetNameDialog/MarginContainer/VBoxContainer"]
+[node name="PresetNameEdit" type="LineEdit" parent="PresetNameDialog/MarginContainer/VBoxContainer" unique_id=556051821]
 layout_mode = 2
 
-[node name="PresetLoader" parent="." instance=ExtResource("2_d8jwp")]
+[node name="PresetLoader" parent="." unique_id=301708134 instance=ExtResource("2_d8jwp")]
 visible = false
 
-[node name="WindowResponsiver" type="Node" parent="."]
+[node name="WindowResponsiver" type="Node" parent="." unique_id=1320877741]
 script = ExtResource("3_h5tkg")
 metadata/_custom_type_script = "uid://darv2rf2yrpi"

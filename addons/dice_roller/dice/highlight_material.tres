@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://df72api08qe5j"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://df72api08qe5j"]
 
-[ext_resource type="Shader" path="res://addons/dice_roller/dice/d6_dice/highlight_blur.gdshader" id="1_8ke6o"]
+[ext_resource type="Shader" uid="uid://bitcdkcbeinfk" path="res://addons/dice_roller/dice/d6_dice/highlight_blur.gdshader" id="1_8ke6o"]
 
 [resource]
 render_priority = 0

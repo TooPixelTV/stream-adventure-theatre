@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://dhvwkr4n8x0wa"]
+[gd_scene format=3 uid="uid://dhvwkr4n8x0wa"]
 
 [ext_resource type="Script" uid="uid://dvv822hxovlrs" path="res://elements/token/token.gd" id="1_5o5x4"]
 [ext_resource type="Theme" uid="uid://def8t1tyfxar" path="res://assets/main_theme.tres" id="1_o5nse"]
 [ext_resource type="PackedScene" uid="uid://dgfxxbx0e228b" path="res://elements/hud_display_element/hud_display_element.tscn" id="2_kf5or"]
 
-[node name="Token" type="Control"]
+[node name="Token" type="Control" unique_id=1593043904]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,7 +16,11 @@ grow_vertical = 2
 theme = ExtResource("1_o5nse")
 script = ExtResource("1_5o5x4")
 
-[node name="TokenImage" type="TextureRect" parent="."]
+[node name="TokenImagePivot" type="Control" parent="." unique_id=94091883]
+unique_name_in_owner = true
+anchors_preset = 0
+
+[node name="TokenImage" type="TextureRect" parent="TokenImagePivot" unique_id=480016503]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 7
@@ -30,7 +34,7 @@ offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="HudPivot" type="Control" parent="."]
+[node name="HudPivot" type="Control" parent="." unique_id=199730001]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
@@ -40,7 +44,7 @@ offset_top = -40.0
 offset_bottom = -40.0
 grow_horizontal = 2
 
-[node name="Panel" type="PanelContainer" parent="HudPivot"]
+[node name="Panel" type="PanelContainer" parent="HudPivot" unique_id=1603122005]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -54,20 +58,20 @@ offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="HudPivot/Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="HudPivot/Panel" unique_id=1939600486]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="TokenHudContainer" type="HBoxContainer" parent="HudPivot/Panel/MarginContainer"]
+[node name="TokenHudContainer" type="HBoxContainer" parent="HudPivot/Panel/MarginContainer" unique_id=1402487784]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="HudDisplayElement" parent="HudPivot/Panel/MarginContainer/TokenHudContainer" instance=ExtResource("2_kf5or")]
+[node name="HudDisplayElement" parent="HudPivot/Panel/MarginContainer/TokenHudContainer" unique_id=1904215569 instance=ExtResource("2_kf5or")]
 layout_mode = 2
 
-[connection signal="gui_input" from="TokenImage" to="." method="_on_token_image_gui_input"]
+[connection signal="gui_input" from="TokenImagePivot/TokenImage" to="." method="_on_token_image_gui_input"]
 [connection signal="gui_input" from="HudPivot/Panel" to="." method="_on_panel_gui_input"]

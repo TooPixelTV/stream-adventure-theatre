@@ -1,41 +1,41 @@
-[gd_scene load_steps=3 format=3 uid="uid://grbkfhhfo8hu"]
+[gd_scene format=3 uid="uid://grbkfhhfo8hu"]
 
 [ext_resource type="Theme" uid="uid://def8t1tyfxar" path="res://assets/main_theme.tres" id="1_nkobs"]
 [ext_resource type="Script" uid="uid://n2i3cknpmwrb" path="res://elements/battle_stances_votes/battle_stance_element.gd" id="1_u0q5h"]
 
-[node name="BattleStanceElement" type="VBoxContainer"]
+[node name="BattleStanceElement" type="VBoxContainer" unique_id=1270850408]
 theme = ExtResource("1_nkobs")
 script = ExtResource("1_u0q5h")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1396139508]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer" unique_id=1687170554]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="CommandLabel" type="Label" parent="HBoxContainer/HBoxContainer"]
+[node name="CommandLabel" type="Label" parent="HBoxContainer/HBoxContainer" unique_id=1383133370]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "!0"
 
-[node name="SeparatorText" type="Label" parent="HBoxContainer/HBoxContainer"]
+[node name="SeparatorText" type="Label" parent="HBoxContainer/HBoxContainer" unique_id=1643217180]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "-"
 
-[node name="StanceNameLabel" type="Label" parent="HBoxContainer/HBoxContainer"]
+[node name="StanceNameLabel" type="Label" parent="HBoxContainer/HBoxContainer" unique_id=34961246]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 
-[node name="ProgressBar" type="ProgressBar" parent="HBoxContainer"]
+[node name="ProgressBar" type="ProgressBar" parent="HBoxContainer" unique_id=212891264]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VoteCountLabel" type="Label" parent="HBoxContainer"]
+[node name="VoteCountLabel" type="Label" parent="HBoxContainer" unique_id=1891681870]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
@@ -43,7 +43,7 @@ theme_override_font_sizes/font_size = 12
 text = "(0)"
 horizontal_alignment = 1
 
-[node name="StanceDescriptionLabel" type="Label" parent="."]
+[node name="StanceDescriptionLabel" type="Label" parent="." unique_id=1204207469]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 8

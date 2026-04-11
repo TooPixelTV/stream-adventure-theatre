@@ -31,7 +31,6 @@ func save_config() -> void:
 	)
 	if error == OK:
 		print("Configuration sauvegardée !")
-		return
 	else:
 		print("Erreur lors de la sauvegarde de la configuration : ", error)
 	

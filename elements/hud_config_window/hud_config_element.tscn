@@ -1,25 +1,25 @@
-[gd_scene load_steps=2 format=3 uid="uid://d0lb2a1m6svqh"]
+[gd_scene format=3 uid="uid://d0lb2a1m6svqh"]
 
 [ext_resource type="Script" uid="uid://d01mr2ngfyopo" path="res://elements/hud_config_window/hud_config_element.gd" id="1_7m5eu"]
 
-[node name="HudConfigElement" type="HBoxContainer"]
+[node name="HudConfigElement" type="HBoxContainer" unique_id=510374966]
 alignment = 1
 script = ExtResource("1_7m5eu")
 
-[node name="LabelElement" type="VBoxContainer" parent="."]
+[node name="LabelElement" type="VBoxContainer" parent="." unique_id=1951068729]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="LabelElement"]
+[node name="Label" type="Label" parent="LabelElement" unique_id=676978563]
 layout_mode = 2
 text = "Label"
 horizontal_alignment = 1
 
-[node name="LabelInput" type="LineEdit" parent="LabelElement"]
+[node name="LabelInput" type="LineEdit" parent="LabelElement" unique_id=670898158]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="DeleteButton" type="Button" parent="."]
+[node name="DeleteButton" type="Button" parent="." unique_id=144028470]
 layout_mode = 2
 text = "Supprimer"
 

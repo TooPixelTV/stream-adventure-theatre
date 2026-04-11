@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cpqgcxm5wmtqk"]
+[gd_scene format=3 uid="uid://cpqgcxm5wmtqk"]
 
 [ext_resource type="Script" uid="uid://cctm43po4vuwi" path="res://addons/dice_roller/dice/d6_dice/d6_dice.gd" id="1_g48gd"]
 [ext_resource type="PackedScene" uid="uid://x324c2lmewii" path="res://addons/dice_roller/dice/d6_dice/d6.glb" id="1_loe3q"]
@@ -27,20 +27,20 @@ flip_faces = true
 size = Vector2(2, 2)
 center_offset = Vector3(0, 0, -0.8)
 
-[node name="d6" instance=ExtResource("1_loe3q")]
+[node name="d6" unique_id=1364756709 instance=ExtResource("1_loe3q")]
 script = ExtResource("1_g48gd")
 
-[node name="Collider" type="CollisionShape3D" parent="." index="0"]
+[node name="Collider" type="CollisionShape3D" parent="." index="0" unique_id=590089676]
 shape = SubResource("BoxShape3D_gfni6")
 metadata/_edit_lock_ = true
 
 [node name="DiceMesh" parent="." index="1"]
 material_override = SubResource("StandardMaterial3D_8jugr")
 
-[node name="FaceHighligth" type="MeshInstance3D" parent="." index="2"]
+[node name="FaceHighligth" type="MeshInstance3D" parent="." index="2" unique_id=1652687593]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_2exy7")
 skeleton = NodePath("../DiceMesh")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="FaceHighligth" index="0"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FaceHighligth" index="0" unique_id=1683313874]

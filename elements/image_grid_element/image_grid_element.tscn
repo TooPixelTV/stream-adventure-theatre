@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://bnkdsim8pp085"]
+[gd_scene format=3 uid="uid://bnkdsim8pp085"]
 
 [ext_resource type="Script" uid="uid://b3winxasnjrd6" path="res://elements/image_grid_element/image_grid_element.gd" id="1_t1bdr"]
+[ext_resource type="Texture2D" uid="uid://bff342nlasapl" path="res://assets/icons/Map_Markers_Price_Tag_Store.png" id="2_voi0a"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1m6qw"]
 border_color = Color(0.8, 0, 0, 1)
@@ -12,16 +13,64 @@ colors = PackedColorArray(1, 1, 1, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_voi0a"]
 gradient = SubResource("Gradient_t1bdr")
 
-[node name="ImageGridElement" type="PanelContainer"]
+[node name="ImageGridElement" type="PanelContainer" unique_id=961286139]
 custom_minimum_size = Vector2(150, 150)
 theme_override_styles/panel = SubResource("StyleBoxFlat_1m6qw")
 script = ExtResource("1_t1bdr")
 
-[node name="Image" type="TextureRect" parent="."]
+[node name="Image" type="TextureRect" parent="." unique_id=696649478]
 unique_name_in_owner = true
 layout_mode = 2
 texture = SubResource("GradientTexture2D_voi0a")
 expand_mode = 5
 stretch_mode = 5
+
+[node name="ContextMenu" type="PopupMenu" parent="." unique_id=1713951011]
+unique_name_in_owner = true
+oversampling_override = 1.0
+size = Vector2i(150, 100)
+
+[node name="MarginContainer" type="MarginContainer" parent="ContextMenu" unique_id=1173283906]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ContextMenu/MarginContainer" unique_id=1213322008]
+layout_mode = 2
+
+[node name="EditMetadataButton" type="Button" parent="ContextMenu/MarginContainer/VBoxContainer" unique_id=138532847]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Edit metadata"
+
+[node name="DeleteButton" type="Button" parent="ContextMenu/MarginContainer/VBoxContainer" unique_id=279664210]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Delete"
+
+[node name="MetadataIcon" type="MarginContainer" parent="." unique_id=2112613500]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Icon" type="TextureRect" parent="MetadataIcon" unique_id=977753381]
+texture_filter = 1
+custom_minimum_size = Vector2(33, 33)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture = ExtResource("2_voi0a")
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]

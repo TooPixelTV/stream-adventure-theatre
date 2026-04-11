@@ -1,8 +1,9 @@
-[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://bnsxy6gcm8q11"]
+[gd_resource type="LabelSettings" format=3 uid="uid://bnsxy6gcm8q11"]
 
 [sub_resource type="SystemFont" id="SystemFont_rtf3j"]
 font_weight = 800
 force_autohinter = true
+subpixel_positioning = 0
 
 [resource]
 font = SubResource("SystemFont_rtf3j")

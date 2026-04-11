@@ -15,7 +15,13 @@ var hud_data: HudData = HudData.new()
 
 func _ready() -> void:
 	hud_data = HudData.get_saved_data(is_token_hud)
+	if is_token_hud:
+		title = "Token HUD Config"
+	else:
+		title = "HUD Config"
+	
 	_update_display()
+	show()
 
 func _update_display() -> void:
 	if not is_inside_tree():
@@ -36,6 +42,9 @@ func _update_display() -> void:
 
 func _on_close_requested() -> void:
 	HudData.save_data(hud_data, is_token_hud)
+	if is_token_hud:
+		GlobalEvents.token_hud_updated.emit()
+	
 	queue_free()
 
 func _on_add_element_button_pressed() -> void:

@@ -17,6 +17,10 @@ const HUD_DISPLAY_ELEMENT = preload("res://elements/hud_display_element/hud_disp
 @onready var dice_result_animation: AnimationPlayer = %DiceResultAnimation
 @onready var dice_result_label: Label = %DiceResultLabel
 @onready var dice_roll_sound: AudioStreamPlayer = %DiceRollSound
+@onready var battle_stances: BattleStance = %BattleStances
+
+@onready var toolbar: Toolbar = %Toolbar
+@onready var external_toolbar: Window = %ExternalToolbar
 
 var roll_history_displayed: bool = false
 var hud_data: HudData = HudData.new()
@@ -39,27 +43,30 @@ func _ready() -> void:
 				_on_token_added(image)
 	)
 	ToolsDisplayer.hud_updated.connect(_update_hud)
+	GlobalConfig.config_changed.connect(
+		func ():
+			print("updated conf !")
+			_update_toolbar()
+	)
 	_update_hud()
 	_update_notes()
+	_update_toolbar()
+	
+	GlobalEvents.display_twitch_poll.connect(
+		func (displayed: bool):
+			current_twitch_poll.visible = displayed
+	)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_roll_history"):
-		roll_history_displayed = not roll_history_displayed
-		if roll_history_displayed:
-			roll_history_animation.play("display")
-		else:
-			roll_history_animation.play_backwards("display")
+		toggle_roll_history()
 	
 	if event.is_action_pressed("toggle_notes"):
-		GlobalConfig.app_state.notes_displayed = not GlobalConfig.app_state.notes_displayed
-		if GlobalConfig.app_state.notes_displayed:
-			player_notes_animation.play("display")
-		else:
-			note_input.release_focus()
-			player_notes_animation.play_backwards("display")
+		toggle_notes()
 	
 	if event.is_action_pressed("toggle_twitch_poll_display"):
 		current_twitch_poll.visible = not current_twitch_poll.visible
+		GlobalEvents.display_twitch_poll.emit(current_twitch_poll.visible)
 	
 	if not GlobalConfig.app_state.notes_displayed:
 		if event.is_action_pressed("hide_dices"):
@@ -87,6 +94,10 @@ func _on_token_added(token_image: Texture2D) -> void:
 	token_container.add_child(instance)
 	await get_tree().process_frame
 	instance.position = Vector2(1152/2.0, 648/2.0)
+
+func dice_preset_pressed(preset_number: int) -> void:
+	if DiceRollShortcut.number_type.has(preset_number):
+		_roll_dice_shortcut(DiceRollShortcut.number_type[preset_number])
 
 func _roll_dice_shortcut(shortcut_type: DiceRollShortcut.ShortcutType) -> void:
 	var preset_data: Array = DiceSetManager.get_preset(
@@ -119,6 +130,14 @@ func _on_dice_roller_control_roll_finnished(value: int) -> void:
 		CONNECT_ONE_SHOT
 	)
 
+func _update_toolbar() -> void:
+	if GlobalConfig.data.external_toolbar:
+		toolbar.hide()
+		external_toolbar.show()
+	else:
+		external_toolbar.hide()
+		toolbar.show()
+
 func _update_hud() -> void:
 	hud_display.hide()
 	
@@ -145,3 +164,21 @@ func _update_notes() -> void:
 func _on_note_input_text_changed() -> void:
 	player_data.notes = note_input.text
 	PlayerData.save_data(player_data)
+
+func toggle_notes() -> void:
+	GlobalConfig.app_state.notes_displayed = not GlobalConfig.app_state.notes_displayed
+	if GlobalConfig.app_state.notes_displayed:
+		player_notes_animation.play("display")
+	else:
+		note_input.release_focus()
+		player_notes_animation.play_backwards("display")
+
+func toggle_roll_history() -> void:
+	roll_history_displayed = not roll_history_displayed
+	if roll_history_displayed:
+		roll_history_animation.play("display")
+	else:
+		roll_history_animation.play_backwards("display")
+
+func _on_toolbar_combat_mode_toggled() -> void:
+	battle_stances.displayed = not battle_stances.displayed

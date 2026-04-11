@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cxwpugj7fk1ma"]
+
+[ext_resource type="Script" uid="uid://hisq7o0yemml" path="res://elements/toolbar/toolbar_button/toolbar_button.gd" id="1_r5sud"]
+
+[node name="ToolbarButton" type="Button" unique_id=296886492]
+custom_minimum_size = Vector2(50, 50)
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("1_r5sud")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1525561132]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Icon" type="TextureRect" parent="MarginContainer" unique_id=2023992952]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+expand_mode = 2
+stretch_mode = 5

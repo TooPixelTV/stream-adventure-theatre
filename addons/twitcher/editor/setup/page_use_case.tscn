@@ -1,11 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://c7pja1druikbn"]
+[gd_scene format=3 uid="uid://c7pja1druikbn"]
 
 [ext_resource type="Script" uid="uid://cjni881olloyf" path="res://addons/twitcher/editor/setup/page_use_case.gd" id="1_2qemh"]
 [ext_resource type="LabelSettings" uid="uid://bnsxy6gcm8q11" path="res://addons/twitcher/assets/twitcher_title_label_settings.tres" id="1_r6qea"]
 [ext_resource type="ButtonGroup" uid="uid://bkocyfdqvh4t" path="res://addons/twitcher/editor/setup/use_case_button_group.tres" id="1_vqr26"]
 [ext_resource type="PackedScene" uid="uid://b7smp156mdns6" path="res://addons/twitcher/editor/setup/file_select.tscn" id="4_c6y6e"]
 
-[node name="UseCase" type="MarginContainer"]
+[node name="UseCase" type="MarginContainer" unique_id=1903273347]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -19,21 +19,21 @@ script = ExtResource("1_2qemh")
 choose_button_group = ExtResource("1_vqr26")
 metadata/_tab_index = 0
 
-[node name="ScrollContainer" type="ScrollContainer" parent="."]
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1165968485]
 layout_mode = 2
 
-[node name="SelectionContainer" type="VBoxContainer" parent="ScrollContainer"]
+[node name="SelectionContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=2080708176]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Title" type="Label" parent="ScrollContainer/SelectionContainer"]
+[node name="Title" type="Label" parent="ScrollContainer/SelectionContainer" unique_id=1342487065]
 layout_mode = 2
 text = "Step 1: Use Case"
 label_settings = ExtResource("1_r6qea")
 horizontal_alignment = 1
 
-[node name="ToDocumentation" type="Button" parent="ScrollContainer/SelectionContainer/Title"]
+[node name="ToDocumentation" type="Button" parent="ScrollContainer/SelectionContainer/Title" unique_id=1752047012]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 6
@@ -49,7 +49,7 @@ grow_vertical = 2
 text = "DOCS"
 metadata/_edit_use_anchors_ = true
 
-[node name="Explaination" type="RichTextLabel" parent="ScrollContainer/SelectionContainer"]
+[node name="Explaination" type="RichTextLabel" parent="ScrollContainer/SelectionContainer" unique_id=1317537934]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 12
 bbcode_enabled = true
@@ -57,57 +57,56 @@ text = "To help you with scopes and authentication please select your use case."
 fit_content = true
 vertical_alignment = 1
 
-[node name="ChooseLabel" type="Label" parent="ScrollContainer/SelectionContainer"]
+[node name="ChooseLabel" type="Label" parent="ScrollContainer/SelectionContainer" unique_id=1342520655]
 layout_mode = 2
 text = "What do you want to make:"
 
-[node name="Overlay" type="CheckBox" parent="ScrollContainer/SelectionContainer"]
+[node name="Overlay" type="CheckBox" parent="ScrollContainer/SelectionContainer" unique_id=318911350]
 unique_name_in_owner = true
 layout_mode = 2
-button_pressed = true
 button_group = ExtResource("1_vqr26")
 text = "Overlay"
 
-[node name="Game" type="CheckBox" parent="ScrollContainer/SelectionContainer"]
+[node name="Game" type="CheckBox" parent="ScrollContainer/SelectionContainer" unique_id=823237662]
 unique_name_in_owner = true
 layout_mode = 2
 button_group = ExtResource("1_vqr26")
 text = "Game"
 
-[node name="SomethingElse" type="CheckBox" parent="ScrollContainer/SelectionContainer"]
+[node name="SomethingElse" type="CheckBox" parent="ScrollContainer/SelectionContainer" unique_id=1170782602]
 unique_name_in_owner = true
 layout_mode = 2
+button_pressed = true
 button_group = ExtResource("1_vqr26")
 text = "I know what I do / Something else"
 
-[node name="HSeparator" type="HSeparator" parent="ScrollContainer/SelectionContainer"]
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/SelectionContainer" unique_id=5447555]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Scopes" type="HBoxContainer" parent="ScrollContainer/SelectionContainer"]
+[node name="Scopes" type="HBoxContainer" parent="ScrollContainer/SelectionContainer" unique_id=1952004563]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ExtendedScopeInfo" type="PanelContainer" parent="ScrollContainer/SelectionContainer/Scopes"]
+[node name="ExtendedScopeInfo" type="PanelContainer" parent="ScrollContainer/SelectionContainer/Scopes" unique_id=999005346]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 
-[node name="OtherScopeOptions" type="PanelContainer" parent="ScrollContainer/SelectionContainer/Scopes"]
+[node name="OtherScopeOptions" type="PanelContainer" parent="ScrollContainer/SelectionContainer/Scopes" unique_id=830564345]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions"]
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions" unique_id=2064832045]
 layout_mode = 2
 
-[node name="ScopeListLabel" type="Label" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions/VBoxContainer"]
+[node name="ScopeListLabel" type="Label" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions/VBoxContainer" unique_id=1813457044]
 layout_mode = 2
 text = "Scopes:"
 label_settings = ExtResource("1_r6qea")
 
-[node name="AdvancedEdit" type="CheckButton" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions/VBoxContainer/ScopeListLabel"]
+[node name="AdvancedEdit" type="CheckButton" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions/VBoxContainer/ScopeListLabel" unique_id=465989325]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 6
@@ -120,43 +119,32 @@ offset_top = -15.5
 offset_bottom = 15.5
 grow_horizontal = 0
 grow_vertical = 2
+button_pressed = true
 text = "Edit (Advanced)"
 
-[node name="ScopeList" type="RichTextLabel" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions/VBoxContainer"]
+[node name="ScopeList" type="RichTextLabel" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions/VBoxContainer" unique_id=794127270]
 unique_name_in_owner = true
 layout_mode = 2
 bbcode_enabled = true
-text = "[b]user:read:chat[/b] - Receive chatroom messages and informational notifications relating to a channel’s chatroom.
-
-[b]user:write:chat[/b] - Send chat messages to a chatroom.
-
-[b]moderator:read:followers[/b] - Read the followers of a broadcaster.
-
-[b]bits:read[/b] - View Bits information for a channel.
-
-[b]channel:read:redemptions[/b] - View Channel Points custom rewards and their redemptions on a channel.
-
-[b]channel:manage:redemptions[/b] - Manage Channel Points custom rewards and their redemptions on a channel.
-
-"
+text = "[i]No scopes selected yet[/i]"
 fit_content = true
 
-[node name="HSeparator" type="HSeparator" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions/VBoxContainer" unique_id=720056840]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="ScopeFileLabel" type="Label" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions/VBoxContainer"]
+[node name="ScopeFileLabel" type="Label" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions/VBoxContainer" unique_id=4288233]
 layout_mode = 2
 text = "Save selected scopes:"
 
-[node name="ScopeFileSelect" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions/VBoxContainer" instance=ExtResource("4_c6y6e")]
+[node name="ScopeFileSelect" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions/VBoxContainer" unique_id=417222900 instance=ExtResource("4_c6y6e")]
 unique_name_in_owner = true
 layout_mode = 2
 default_path = "res://twitch_scopes.tres"
 path = "res://twitch_scopes.tres"
 filters = PackedStringArray("*.tres", "*.res")
 
-[node name="Save" type="Button" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions/VBoxContainer"]
+[node name="Save" type="Button" parent="ScrollContainer/SelectionContainer/Scopes/OtherScopeOptions/VBoxContainer" unique_id=1223125416]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Save Scopes"

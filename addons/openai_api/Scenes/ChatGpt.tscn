@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://nfif78hni05d"]
+[gd_scene format=3 uid="uid://nfif78hni05d"]
 
-[ext_resource type="Script" path="res://addons/openai_api/Scripts/Chat.gd" id="1_frb1c"]
+[ext_resource type="Script" uid="uid://hbcbehv68o3k" path="res://addons/openai_api/Scripts/Chat.gd" id="1_frb1c"]
 
-[node name="ChatGpt" type="Node"]
+[node name="ChatGpt" type="Node" unique_id=1177071742]
 script = ExtResource("1_frb1c")

@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://c7ywmm2xfgxjc"]
+[gd_scene format=3 uid="uid://c7ywmm2xfgxjc"]
 
 [ext_resource type="Script" uid="uid://decx15irwdool" path="res://elements/image_dropper/image_dropper.gd" id="1_aojdx"]
 
-[node name="ImageDropper" type="Control"]
+[node name="ImageDropper" type="Control" unique_id=1501556332]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_aojdx")
 
-[node name="ImageDropChoiceWindow" type="Window" parent="."]
+[node name="ImageDropChoiceWindow" type="Window" parent="." unique_id=2144363207]
 unique_name_in_owner = true
 oversampling_override = 1.0
 title = "Type d'image"
@@ -19,7 +19,7 @@ initial_position = 2
 size = Vector2i(250, 100)
 visible = false
 
-[node name="MarginContainer" type="MarginContainer" parent="ImageDropChoiceWindow"]
+[node name="MarginContainer" type="MarginContainer" parent="ImageDropChoiceWindow" unique_id=993629332]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -30,17 +30,17 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ImageDropChoiceWindow/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="ImageDropChoiceWindow/MarginContainer" unique_id=515315016]
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="BackgroundButton" type="Button" parent="ImageDropChoiceWindow/MarginContainer/VBoxContainer"]
+[node name="BackgroundButton" type="Button" parent="ImageDropChoiceWindow/MarginContainer/VBoxContainer" unique_id=344960661]
 layout_mode = 2
 text = "Background
 "
 
-[node name="TokenButton" type="Button" parent="ImageDropChoiceWindow/MarginContainer/VBoxContainer"]
+[node name="TokenButton" type="Button" parent="ImageDropChoiceWindow/MarginContainer/VBoxContainer" unique_id=769999904]
 layout_mode = 2
 text = "Token
 "

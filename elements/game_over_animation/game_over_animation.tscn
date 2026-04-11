@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bf8w25kc66b0j"]
+[gd_scene format=3 uid="uid://bf8w25kc66b0j"]
 
 [ext_resource type="Script" uid="uid://ceyqvsnwuryl4" path="res://elements/game_over_animation/game_over_animation.gd" id="1_5jsl7"]
 [ext_resource type="Theme" uid="uid://def8t1tyfxar" path="res://assets/main_theme.tres" id="1_7xdo3"]
@@ -113,10 +113,10 @@ _data = {
 &"display": SubResource("Animation_hjky6")
 }
 
-[node name="GameOverAnimation" type="CanvasLayer"]
+[node name="GameOverAnimation" type="CanvasLayer" unique_id=1548537415]
 script = ExtResource("1_5jsl7")
 
-[node name="BackgroundColor" type="ColorRect" parent="."]
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=736051560]
 visible = false
 self_modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
@@ -127,7 +127,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.627451)
 
-[node name="GameOverText" type="Label" parent="."]
+[node name="GameOverText" type="Label" parent="." unique_id=807607146]
 visible = false
 custom_minimum_size = Vector2(1152, 648)
 offset_right = 40.0
@@ -142,14 +142,12 @@ text = "Game Over"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1840589465]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_0asx6")
-}
-autoplay = "RESET"
+libraries/ = SubResource("AnimationLibrary_0asx6")
+autoplay = &"RESET"
 
-[node name="GameOverSound" type="AudioStreamPlayer" parent="."]
+[node name="GameOverSound" type="AudioStreamPlayer" parent="." unique_id=1484627900]
 unique_name_in_owner = true
 stream = ExtResource("2_5jsl7")
 volume_db = -5.0

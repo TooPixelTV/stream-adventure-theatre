@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://bny4dtbyvgg0b"]
+[gd_scene format=3 uid="uid://bny4dtbyvgg0b"]
 
 [ext_resource type="Script" uid="uid://n6oy2lnwqjox" path="res://global/twitch_manager/twitch_manager.gd" id="1_g16jp"]
 [ext_resource type="Script" uid="uid://i8st3lv0lidh" path="res://addons/twitcher/twitch_service.gd" id="2_ga0eo"]
@@ -13,10 +13,10 @@
 [ext_resource type="Script" uid="uid://dcq1bvfrqimqq" path="res://addons/twitcher/chat/twitch_chat.gd" id="11_n12t0"]
 [ext_resource type="Script" uid="uid://bol5ltrjr6ux8" path="res://addons/twitcher/eventsub/twitch_event_listener.gd" id="12_dm2sk"]
 
-[node name="TwitchManager" type="Node"]
+[node name="TwitchManager" type="Node" unique_id=1145734693]
 script = ExtResource("1_g16jp")
 
-[node name="TwitchService" type="Node" parent="."]
+[node name="TwitchService" type="Node" parent="." unique_id=255670965]
 unique_name_in_owner = true
 script = ExtResource("2_ga0eo")
 oauth_setting = ExtResource("3_nblfw")
@@ -24,59 +24,61 @@ scopes = ExtResource("4_jhgrv")
 token = ExtResource("5_rly42")
 metadata/_custom_type_script = "uid://i8st3lv0lidh"
 
-[node name="TwitchAPI" type="Node" parent="TwitchService"]
+[node name="TwitchAPI" type="Node" parent="TwitchService" unique_id=902846364]
 script = ExtResource("6_bs0hn")
 token = ExtResource("5_rly42")
 oauth_setting = ExtResource("3_nblfw")
 metadata/_custom_type_script = "uid://cw30cwveway65"
 
-[node name="TwitchAuth" type="Node" parent="TwitchService"]
+[node name="TwitchAuth" type="Node" parent="TwitchService" unique_id=184869208]
 script = ExtResource("7_dm2sk")
 oauth_setting = ExtResource("3_nblfw")
 token = ExtResource("5_rly42")
 scopes = ExtResource("4_jhgrv")
 metadata/_custom_type_script = "uid://iv0mgv0lu8b0"
 
-[node name="OAuth" type="Node" parent="TwitchService/TwitchAuth" node_paths=PackedStringArray("token_handler")]
+[node name="OAuth" type="Node" parent="TwitchService/TwitchAuth" unique_id=2052895961 node_paths=PackedStringArray("token_handler")]
 script = ExtResource("8_pni3t")
 oauth_setting = ExtResource("3_nblfw")
 scopes = ExtResource("4_jhgrv")
 token_handler = NodePath("../TokenHandler")
 
-[node name="TokenHandler" type="Node" parent="TwitchService/TwitchAuth"]
+[node name="TokenHandler" type="Node" parent="TwitchService/TwitchAuth" unique_id=2056893809]
 script = ExtResource("9_fesqo")
 oauth_setting = ExtResource("3_nblfw")
 token = ExtResource("5_rly42")
 
-[node name="TwitchEventsub" type="Node" parent="TwitchService" node_paths=PackedStringArray("api")]
+[node name="TwitchEventsub" type="Node" parent="TwitchService" unique_id=1810058350 node_paths=PackedStringArray("api")]
 unique_name_in_owner = true
 script = ExtResource("10_vl7nb")
 api = NodePath("../TwitchAPI")
 metadata/_custom_type_script = "uid://blmhj3j00yk45"
 
-[node name="TwitchChat" type="Node" parent="TwitchService"]
+[node name="TwitchChat" type="Node" parent="TwitchService" unique_id=1451449560 node_paths=PackedStringArray("eventsub", "api")]
 unique_name_in_owner = true
 script = ExtResource("11_n12t0")
+eventsub = NodePath("../TwitchEventsub")
+api = NodePath("../TwitchAPI")
 subscribe_on_ready = false
 metadata/_custom_type_script = "uid://dcq1bvfrqimqq"
 
-[node name="EventListeners" type="Node" parent="."]
+[node name="EventListeners" type="Node" parent="." unique_id=473692566]
 
-[node name="PollBeginListener" type="Node" parent="EventListeners" node_paths=PackedStringArray("eventsub")]
+[node name="PollBeginListener" type="Node" parent="EventListeners" unique_id=217438215 node_paths=PackedStringArray("eventsub")]
 unique_name_in_owner = true
 script = ExtResource("12_dm2sk")
 eventsub = NodePath("../../TwitchService/TwitchEventsub")
 subscription = 39
 metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
 
-[node name="PollEndListener" type="Node" parent="EventListeners" node_paths=PackedStringArray("eventsub")]
+[node name="PollEndListener" type="Node" parent="EventListeners" unique_id=1931276365 node_paths=PackedStringArray("eventsub")]
 unique_name_in_owner = true
 script = ExtResource("12_dm2sk")
 eventsub = NodePath("../../TwitchService/TwitchEventsub")
 subscription = 41
 metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
 
-[node name="PollProgressListener" type="Node" parent="EventListeners" node_paths=PackedStringArray("eventsub")]
+[node name="PollProgressListener" type="Node" parent="EventListeners" unique_id=29983006 node_paths=PackedStringArray("eventsub")]
 unique_name_in_owner = true
 script = ExtResource("12_dm2sk")
 eventsub = NodePath("../../TwitchService/TwitchEventsub")

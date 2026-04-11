@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dka188l04khpq"]
+[gd_scene format=3 uid="uid://dka188l04khpq"]
 
 [ext_resource type="Script" uid="uid://dsiemp3pev01o" path="res://addons/dice_roller/dice_roller_control/dice_roller_control.gd" id="1_4x3ke"]
 [ext_resource type="Script" uid="uid://cohd4ovwrydr0" path="res://addons/dice_roller/dice_def.gd" id="2_x51pc"]
@@ -12,7 +12,6 @@ sides = 20
 
 [sub_resource type="Resource" id="Resource_tvt5a"]
 script = ExtResource("3_hn0gh")
-name = "D6"
 
 [sub_resource type="Resource" id="Resource_f0t8j"]
 script = ExtResource("2_x51pc")
@@ -33,7 +32,7 @@ name = "marble"
 color = Color(0.980392, 0.921569, 0.843137, 1)
 sides = 6
 
-[node name="DiceRollerControl" type="SubViewportContainer"]
+[node name="DiceRollerControl" type="SubViewportContainer" unique_id=493689173]
 offset_right = 88.0
 offset_bottom = 48.0
 size_flags_horizontal = 3

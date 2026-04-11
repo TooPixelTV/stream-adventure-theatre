@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://dc6i0i32jdf21"]
+
+[ext_resource type="PackedScene" uid="uid://cxwpugj7fk1ma" path="res://elements/toolbar/toolbar_button/toolbar_button.tscn" id="1_ftqj6"]
+[ext_resource type="Script" uid="uid://d3a77rtmsa2rc" path="res://elements/toolbar/toolbar.gd" id="1_hyh2m"]
+[ext_resource type="PackedScene" uid="uid://c1hw2upi82b8e" path="res://elements/toolbar/dice_preset_toolbar_button/dice_preset_toolbar_button.tscn" id="2_h7opb"]
+[ext_resource type="Texture2D" uid="uid://blfn2p37hxl4m" path="res://assets/icons/Media_Microphone_Singing_Vocal_Concert.png" id="2_hyh2m"]
+[ext_resource type="Texture2D" uid="uid://bpemyqnvq4o4d" path="res://assets/icons/Software_Image_File_Picture_Framed_Painting_Landscape_Photo_Decoration.png" id="3_r7yrx"]
+[ext_resource type="Texture2D" uid="uid://ww062nbm84tk" path="res://assets/icons/Boardgames_Chip_Token_Coin_Counter.png" id="4_1iimj"]
+[ext_resource type="Texture2D" uid="uid://ca70rcrih8r7o" path="res://assets/icons/Software_Trashcan_Garbage_Bin_Rubbish_Delete_Erase_1.png" id="4_jv8k7"]
+[ext_resource type="Texture2D" uid="uid://dtrj7p36lqvdw" path="res://assets/icons/Software_Clipbaord_List_File_Copy_Paste.png" id="5_4lenj"]
+[ext_resource type="Texture2D" uid="uid://bmbvv1ydytc11" path="res://assets/icons/Boardgames_Meeple_Small.png" id="6_ljose"]
+[ext_resource type="Texture2D" uid="uid://dhhfdhlc4q1q7" path="res://assets/icons/Boardgames_Dice_Icosahedron_D20_Twenty_Clean.png" id="7_l0gfm"]
+[ext_resource type="Texture2D" uid="uid://77rt8lbqi4yc" path="res://assets/icons/Software_Statistics_Stats_Graphs_Bars.png" id="8_1yki5"]
+[ext_resource type="Texture2D" uid="uid://wuxqxk1otkr4" path="res://assets/icons/Software_Pen_Paper_Notes_Edit_Text.png" id="9_sp56j"]
+[ext_resource type="Texture2D" uid="uid://dpf7y0m76btbu" path="res://assets/icons/RPG_Crossed_Swords_Duel_PvP_Combat_Battle_War.png" id="10_ijvjy"]
+[ext_resource type="Texture2D" uid="uid://cvcfsniv52hg2" path="res://assets/icons/Arrows_Reload_Refresh_Rotate_Counterclockwise.png" id="10_yms8c"]
+[ext_resource type="Texture2D" uid="uid://cnwe1fcklqmhy" path="res://assets/icons/RPG_Skull_Death_Dead_Bones_Pirates.png" id="15_bs2mk"]
+[ext_resource type="Texture2D" uid="uid://b6lka5qsrmaej" path="res://assets/icons/Media_Microphone_Voice_Audio_Recording.png" id="15_uokki"]
+
+[node name="Toolbar" type="MarginContainer" unique_id=405648978]
+offset_right = 610.0
+offset_bottom = 112.0
+size_flags_horizontal = 4
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+script = ExtResource("1_hyh2m")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=163995319]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="DicePresets" type="HBoxContainer" parent="VBoxContainer" unique_id=495601860]
+layout_mode = 2
+size_flags_vertical = 8
+alignment = 1
+
+[node name="DicePresetToolbarButton1" parent="VBoxContainer/DicePresets" unique_id=2075201788 instance=ExtResource("2_h7opb")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="DicePresetToolbarButton2" parent="VBoxContainer/DicePresets" unique_id=2030625286 instance=ExtResource("2_h7opb")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+preset_number = 2
+
+[node name="DicePresetToolbarButton3" parent="VBoxContainer/DicePresets" unique_id=1397115783 instance=ExtResource("2_h7opb")]
+layout_mode = 2
+size_flags_vertical = 4
+preset_number = 3
+
+[node name="DicePresetToolbarButton4" parent="VBoxContainer/DicePresets" unique_id=1230433847 instance=ExtResource("2_h7opb")]
+layout_mode = 2
+size_flags_vertical = 4
+preset_number = 4
+
+[node name="DicePresetToolbarButton5" parent="VBoxContainer/DicePresets" unique_id=1903179564 instance=ExtResource("2_h7opb")]
+layout_mode = 2
+size_flags_vertical = 4
+preset_number = 5
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1827189780]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Tools" type="HBoxContainer" parent="VBoxContainer" unique_id=2137582662]
+layout_mode = 2
+alignment = 1
+
+[node name="BackgroundGalleryButton" parent="VBoxContainer/Tools" unique_id=1159296238 instance=ExtResource("1_ftqj6")]
+layout_mode = 2
+tooltip_text = "LOAD_BACKGROUND "
+button_icon = ExtResource("3_r7yrx")
+button_tooltip_text = "LOAD_BACKGROUND"
+button_input_name = "open_background_loader"
+
+[node name="TokenGalleryButton" parent="VBoxContainer/Tools" unique_id=657143074 instance=ExtResource("1_ftqj6")]
+layout_mode = 2
+tooltip_text = "LOAD_TOKEN "
+button_icon = ExtResource("4_1iimj")
+button_tooltip_text = "LOAD_TOKEN"
+button_input_name = "open_token_loader"
+
+[node name="HudConfigButton" parent="VBoxContainer/Tools" unique_id=64782298 instance=ExtResource("1_ftqj6")]
+layout_mode = 2
+tooltip_text = "HUD_CONFIG "
+button_icon = ExtResource("5_4lenj")
+button_tooltip_text = "HUD_CONFIG"
+button_input_name = "open_hud_config"
+
+[node name="TokenHudConfigButton" parent="VBoxContainer/Tools" unique_id=218465404 instance=ExtResource("1_ftqj6")]
+layout_mode = 2
+tooltip_text = "TOKEN_HUD "
+button_icon = ExtResource("6_ljose")
+button_tooltip_text = "TOKEN_HUD"
+button_input_name = "open_token_hud_config"
+
+[node name="DiceConfigButton" parent="VBoxContainer/Tools" unique_id=1631202208 instance=ExtResource("1_ftqj6")]
+layout_mode = 2
+tooltip_text = "DICE_CONFIG "
+button_icon = ExtResource("7_l0gfm")
+button_tooltip_text = "DICE_CONFIG"
+button_input_name = "open_dice_presets"
+
+[node name="TwitchPollButton" parent="VBoxContainer/Tools" unique_id=265282314 instance=ExtResource("1_ftqj6")]
+layout_mode = 2
+tooltip_text = "TWITCH_POLL "
+button_icon = ExtResource("8_1yki5")
+button_tooltip_text = "TWITCH_POLL"
+button_input_name = "open_twitch_poll_creator"
+
+[node name="ToggleFightModeButton" parent="VBoxContainer/Tools" unique_id=1969966764 instance=ExtResource("1_ftqj6")]
+layout_mode = 2
+tooltip_text = "TOGGLE_FIGHT_MODE "
+button_icon = ExtResource("10_ijvjy")
+button_tooltip_text = "TOGGLE_FIGHT_MODE"
+button_input_name = "toggle_battle_stances_panel"
+
+[node name="ToggleNotesButton" parent="VBoxContainer/Tools" unique_id=167041065 instance=ExtResource("1_ftqj6")]
+layout_mode = 2
+tooltip_text = "TOGGLE_NOTES "
+button_icon = ExtResource("9_sp56j")
+button_tooltip_text = "TOGGLE_NOTES"
+button_input_name = "toggle_notes"
+
+[node name="ToggleRollHistoryButton" parent="VBoxContainer/Tools" unique_id=1623571748 instance=ExtResource("1_ftqj6")]
+layout_mode = 2
+tooltip_text = "TOGGLE_ROLL_HISTORY "
+button_icon = ExtResource("10_yms8c")
+button_tooltip_text = "TOGGLE_ROLL_HISTORY"
+button_input_name = "toggle_roll_history"
+
+[node name="TokenTalkButton" parent="VBoxContainer/Tools" unique_id=2062847467 instance=ExtResource("1_ftqj6")]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "TOKEN_TALK "
+toggle_mode = true
+button_icon = ExtResource("2_hyh2m")
+button_tooltip_text = "TOKEN_TALK"
+button_input_name = "toggle_token_mic_dialog"
+
+[node name="TokenDeleteButton" parent="VBoxContainer/Tools" unique_id=1506186340 instance=ExtResource("1_ftqj6")]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "TOKEN_DELETE"
+toggle_mode = true
+button_icon = ExtResource("4_jv8k7")
+button_tooltip_text = "TOKEN_DELETE"
+
+[node name="GameOverButton" parent="VBoxContainer/Tools" unique_id=296886492 instance=ExtResource("1_ftqj6")]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "GAME_OVER_BUTTON "
+button_icon = ExtResource("15_bs2mk")
+button_tooltip_text = "GAME_OVER_BUTTON"
+button_input_name = "display_game_over"
+
+[node name="ToggleTwitchPollButton" parent="." unique_id=246659186 instance=ExtResource("1_ftqj6")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+tooltip_text = "TOGGLE_TWITCH_POLL "
+toggle_mode = true
+button_icon = ExtResource("8_1yki5")
+button_tooltip_text = "TOGGLE_TWITCH_POLL"
+button_input_name = "toggle_twitch_poll_display"
+
+[node name="BackgroundTalkGenerationButton" parent="." unique_id=1708908563 instance=ExtResource("1_ftqj6")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+tooltip_text = "BACKGROUND_TALK_GENERATION "
+button_icon = ExtResource("15_uokki")
+button_tooltip_text = "BACKGROUND_TALK_GENERATION"
+button_input_name = "record_mic_background"
+
+[connection signal="preset_pressed" from="VBoxContainer/DicePresets/DicePresetToolbarButton1" to="." method="_on_dice_preset_pressed"]
+[connection signal="preset_pressed" from="VBoxContainer/DicePresets/DicePresetToolbarButton2" to="." method="_on_dice_preset_pressed"]
+[connection signal="preset_pressed" from="VBoxContainer/DicePresets/DicePresetToolbarButton3" to="." method="_on_dice_preset_pressed"]
+[connection signal="preset_pressed" from="VBoxContainer/DicePresets/DicePresetToolbarButton4" to="." method="_on_dice_preset_pressed"]
+[connection signal="preset_pressed" from="VBoxContainer/DicePresets/DicePresetToolbarButton5" to="." method="_on_dice_preset_pressed"]
+[connection signal="pressed" from="VBoxContainer/Tools/BackgroundGalleryButton" to="." method="_on_background_gallery_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Tools/TokenGalleryButton" to="." method="_on_token_gallery_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Tools/HudConfigButton" to="." method="_on_hud_config_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Tools/TokenHudConfigButton" to="." method="_on_token_hud_config_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Tools/DiceConfigButton" to="." method="_on_dice_config_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Tools/TwitchPollButton" to="." method="_on_twitch_poll_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Tools/ToggleFightModeButton" to="." method="_on_toggle_fight_mode_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Tools/ToggleNotesButton" to="." method="_on_toggle_notes_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Tools/ToggleRollHistoryButton" to="." method="_on_toggle_roll_history_button_pressed"]
+[connection signal="toggled" from="VBoxContainer/Tools/TokenTalkButton" to="." method="_on_token_talk_button_toggled"]
+[connection signal="toggled" from="VBoxContainer/Tools/TokenDeleteButton" to="." method="_on_token_delete_button_toggled"]
+[connection signal="pressed" from="VBoxContainer/Tools/GameOverButton" to="." method="_on_game_over_button_pressed"]
+[connection signal="toggled" from="ToggleTwitchPollButton" to="." method="_on_toggle_twitch_poll_button_toggled"]
+[connection signal="button_down" from="BackgroundTalkGenerationButton" to="." method="_on_background_talk_generation_button_button_down"]
+[connection signal="button_up" from="BackgroundTalkGenerationButton" to="." method="_on_background_talk_generation_button_button_up"]

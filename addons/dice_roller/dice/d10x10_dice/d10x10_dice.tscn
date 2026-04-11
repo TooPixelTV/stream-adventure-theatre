@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dqpuvv2b7bh45"]
+[gd_scene format=3 uid="uid://dqpuvv2b7bh45"]
 
 [ext_resource type="PackedScene" uid="uid://rqxyk2x0ijet" path="res://addons/dice_roller/dice/d10_dice/d10.glb" id="1_ddrfd"]
 [ext_resource type="Script" uid="uid://bs6iho2avnsqr" path="res://addons/dice_roller/dice/d10x10_dice/d10x10_dice.gd" id="2_p302q"]
@@ -13,20 +13,20 @@ points = PackedVector3Array(-0.225261, -0.0269682, -0.777325, 0.0448571, 0, 0.80
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_flf8q"]
 
-[node name="d10x10" instance=ExtResource("1_ddrfd")]
+[node name="d10x10" unique_id=1280327305 instance=ExtResource("1_ddrfd")]
 script = ExtResource("2_p302q")
 
 [node name="DiceMesh" parent="." index="0"]
 transform = Transform3D(1.571, 0, 0, 0, 1.571, 0, 0, 0, 1.571, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_vr3pl")
 
-[node name="Collider" type="CollisionShape3D" parent="." index="1"]
+[node name="Collider" type="CollisionShape3D" parent="." index="1" unique_id=944719215]
 transform = Transform3D(1.57, 0, 0, 0, 1.57, 0, 0, 0, 1.57, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_8eeak")
 
-[node name="FaceHighligth" type="Node3D" parent="." index="2"]
+[node name="FaceHighligth" type="Node3D" parent="." index="2" unique_id=1257694574]
 
-[node name="Mesh" type="MeshInstance3D" parent="FaceHighligth" index="0"]
+[node name="Mesh" type="MeshInstance3D" parent="FaceHighligth" index="0" unique_id=786817181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.8)
 material_override = ExtResource("4_t7plm")
 ignore_occlusion_culling = true

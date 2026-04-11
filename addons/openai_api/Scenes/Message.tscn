@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://85bqsipwwqef"]
+[gd_scene format=3 uid="uid://85bqsipwwqef"]
 
-[ext_resource type="Script" path="res://addons/openai_api/Scripts/Message.gd" id="1_2kfri"]
+[ext_resource type="Script" uid="uid://bkj8wajouwq51" path="res://addons/openai_api/Scripts/Message.gd" id="1_2kfri"]
 
-[node name="Message" type="Node"]
+[node name="Message" type="Node" unique_id=292221507]
 script = ExtResource("1_2kfri")
